@@ -1459,6 +1459,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fanyongqing7.github.io/blog/redis-replication.html</loc>
+    <lastmod>2021-11-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fanyongqing7.github.io/blog/redis-core-knowledge.html</loc>
     <lastmod>2021-05-04</lastmod>
     <priority>0.8</priority>
