@@ -6,239 +6,186 @@
     <description>个人学习博客。</description>
     <language>zh-CN</language>
     <atom:link href="https://fanyongqing7.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
     <item>
-      <title>设计模式复习地图｜Java 后端七天计划与 21 篇实战</title>
-      <link>https://fanyongqing7.github.io/blog/dp-00-guide.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-00-guide.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>Java 后端设计模式面试复习入口。七天串起七大原则、GoF 23 种模式、13 组对比、JDK、Spring、MyBatis 源码和 14 道业务场景题，含 11 个 Java 17 实验、97 道折叠追问。</description>
-      <category>Java</category>
-      <category>设计模式</category>
+      <title>JavaGuide 面试知识体系（提问 + 解答版）</title>
+      <link>https://fanyongqing7.github.io/blog/study-000-overview.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-000-overview.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>从 Java 基础到 AI 应用开发，按九个方向查阅面试问答、追问解答与跨章节场景题。</description>
       <category>学习路线</category>
-      <category>Java 后端</category>
+      <category>面试准备</category>
     </item>
     <item>
-      <title>设计模式 01｜从一条免邮规则理解 23 种模式</title>
-      <link>https://fanyongqing7.github.io/blog/dp-01-basics.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-01-basics.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>从“满 100 元免运费”推演三次需求变化，理解创建型、结构型、行为型模式的分工。附 23 种模式索引、类图读法和面试时判断过度设计的办法。</description>
+      <title>Java 基础面试题总结（上）</title>
+      <link>https://fanyongqing7.github.io/blog/study-001-java.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-001-java.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>JVM、JDK、JRE 三者是什么关系？JDK 9 之后为什么不再强调这个区分？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>面向对象</category>
-      <category>GoF</category>
+      <category>语言基础</category>
     </item>
     <item>
-      <title>设计模式 02｜七大设计原则，拿一段退款流程检验 SOLID</title>
-      <link>https://fanyongqing7.github.io/blog/dp-02-principles.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-02-principles.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>对照部分退款、只读查单、网关超时三个变化，练习单一职责、开闭、里氏替换、接口隔离、依赖倒置、迪米特法则与合成复用。</description>
+      <title>Java 基础面试题总结（中）</title>
+      <link>https://fanyongqing7.github.io/blog/study-002-java.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-002-java.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>面向对象和面向过程有什么区别？面向对象的优势体现在哪？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>SOLID</category>
-      <category>重构</category>
+      <category>语言基础</category>
     </item>
     <item>
-      <title>设计模式 03｜单例模式 · 订单号规则能共享到哪里</title>
-      <link>https://fanyongqing7.github.io/blog/dp-03-singleton.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-03-singleton.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用订单号校验拆开实例唯一、安全发布和业务线程安全，手写静态内部类与双重检查，判断枚举、Spring 单例和集群唯一的边界。</description>
+      <title>Java 基础面试题总结（下）</title>
+      <link>https://fanyongqing7.github.io/blog/study-003-java.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-003-java.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Exception 和 Error 有什么区别？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>单例模式</category>
-      <category>JMM</category>
-      <category>Spring</category>
+      <category>语言基础</category>
     </item>
     <item>
-      <title>设计模式 04｜工厂模式 · 从一个导出器到一族产品</title>
-      <link>https://fanyongqing7.github.io/blog/dp-04-factory.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-04-factory.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>从一份表头和正文分隔符不一致的订单文件出发，区分简单工厂、工厂方法、抽象工厂与静态工厂方法，再追到 JDK 和 Spring 的创建入口。</description>
+      <title>值传递、序列化、泛型、反射、代理</title>
+      <link>https://fanyongqing7.github.io/blog/study-004-java.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-004-java.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>为什么说 Java 只有值传递？用例子说明。</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>工厂方法</category>
-      <category>抽象工厂</category>
-      <category>Spring</category>
+      <category>语言基础</category>
     </item>
     <item>
-      <title>设计模式 05｜建造者模式 · 导出条件何时才算有效</title>
-      <link>https://fanyongqing7.github.io/blog/dp-05-builder.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-05-builder.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用订单导出计划练习必填参数、默认值、跨字段校验和列表快照，比较经典 Builder、Java 链式写法与普通构造器，追踪 HttpRequest 的构建过程。</description>
+      <title>BigDecimal、金额类型、Unsafe、SPI、语法糖、关键字</title>
+      <link>https://fanyongqing7.github.io/blog/study-005-java.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-005-java.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>为什么浮点数运算会精度丢失？BigDecimal 怎么解决，创建时要注意什么？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>建造者模式</category>
-      <category>Builder</category>
-      <category>不可变对象</category>
+      <category>语言基础</category>
     </item>
     <item>
-      <title>设计模式 06｜代理模式 · 从导出权限到事务自调用</title>
-      <link>https://fanyongqing7.github.io/blog/dp-06-proxy.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-06-proxy.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>通过一次批量导出的调用计数，手写静态代理和 JDK 动态代理，追踪异常包装、Object 方法、Spring AOP 的代理选择及事务自调用边界。</description>
+      <title>Java 集合面试题总结（上）</title>
+      <link>https://fanyongqing7.github.io/blog/study-006-collections.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-006-collections.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>List、Set、Queue、Map 四者有什么区别？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>代理模式</category>
-      <category>动态代理</category>
-      <category>Spring AOP</category>
-    </item>
-    <item>
-      <title>设计模式 07｜策略模式如何重构订单计价的 if-else</title>
-      <link>https://fanyongqing7.github.io/blog/dp-07-strategy.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-07-strategy.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用一笔 100.01 元的订单核对优惠舍入、满减门槛与活动资格，手写策略表，处理 Spring 业务键冲突和并发复用，再推演优惠叠加的追问。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>策略模式</category>
-      <category>Spring</category>
-    </item>
-    <item>
-      <title>设计模式 08｜模板方法模式如何守住一批数据的导入顺序</title>
-      <link>https://fanyongqing7.github.io/blog/dp-08-template.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-08-template.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>从两种库存文件里提取算法骨架，区分必选步骤、可选钩子和回调。用坏行实验检查失败边界，再对照 AQS、Spring refresh 与 JdbcTemplate。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>模板方法模式</category>
-      <category>Spring</category>
-      <category>AQS</category>
-    </item>
-    <item>
-      <title>设计模式 09｜责任链模式中的校验顺序、短路与异常</title>
-      <link>https://fanyongqing7.github.io/blog/dp-09-chain.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-09-chain.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用一笔同时缺货且被风控拒绝的订单推演处理顺序。手写可复用的校验链，对比 Servlet Filter、Spring MVC 和 Netty 的传递与返回路径。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>责任链模式</category>
-      <category>Spring MVC</category>
-      <category>Netty</category>
-    </item>
-    <item>
-      <title>设计模式 10｜观察者模式与 Spring 事件，支付成功后谁来通知？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-10-observer.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-10-observer.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用一次积分已入账、通知失败、报表没更新的实验，拆开事件分发、异步、事务与可靠投递。沿 Spring 6.2 的监听器追到提交后的故障窗口。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>观察者模式</category>
-      <category>Spring</category>
-      <category>事务</category>
-    </item>
-    <item>
-      <title>设计模式 11｜装饰器模式，读了 1 个字节为什么统计到 4 个？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-11-decorator.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-11-decorator.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>在 BufferedInputStream 两侧各放一个计数器，用 JDK 17 复现预读、短读和 EOF。沿 FilterInputStream 的三个 read 入口，辨别装饰器、代理与适配器。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>装饰器模式</category>
-      <category>Java IO</category>
-    </item>
-    <item>
-      <title>设计模式 12｜适配器模式，快递查询超时能返回查无此单吗？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-12-adapter.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-12-adapter.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>从快递接口的参数、业务码和超时语义出发，手写一个可替换的对象适配器，再追踪 Spring MVC 的 HandlerMapping 与 HandlerAdapter 各做了什么。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>适配器模式</category>
-      <category>Spring MVC</category>
-    </item>
-    <item>
-      <title>设计模式 13｜状态模式｜付款和取消同时到达，订单听谁的？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-13-state.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-13-state.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用一张迁移表和一个能复现旧快照冲突的 Java 实验，区分状态对象、状态机、乐观锁和业务幂等。推演取消后收到真实扣款的补偿路径。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>状态模式</category>
-      <category>乐观锁</category>
-      <category>幂等</category>
-    </item>
-    <item>
-      <title>设计模式 14｜从活动编辑器串起原型、组合、命令等 11 种模式</title>
-      <link>https://fanyongqing7.github.io/blog/dp-14-more.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-14-more.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>用复制活动、编辑规则树、撤销与发布串起一个创建型、四个结构型和六个行为型模式。辨别浅拷贝、享元缓存、fail-fast 与撤销边界。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>原型模式</category>
-      <category>组合模式</category>
-      <category>命令模式</category>
-    </item>
-    <item>
-      <title>设计模式 15｜13 组易混模式对比｜从调用意图判断选型</title>
-      <link>https://fanyongqing7.github.io/blog/dp-15-compare.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-15-compare.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>比较三种工厂、策略与状态、代理与装饰器、适配器与桥接、观察者与发布订阅。用同一个导出需求的变化练习回答面试追问。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>模式对比</category>
-      <category>设计取舍</category>
-    </item>
-    <item>
-      <title>设计模式 16｜JDK 源码，同一个 Comparator 为什么在 TreeSet 里少了一单？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-16-jdk.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-16-jdk.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>沿 OpenJDK 17 的排序、插入和遍历路径，辨认策略、迭代器与模板方法。再用 IO、HTTP 请求、Runtime 和动态代理检查识别模式时容易跳过的条件。</description>
-      <category>Java</category>
-      <category>设计模式</category>
-      <category>JDK 源码</category>
       <category>集合</category>
-      <category>Comparator</category>
     </item>
     <item>
-      <title>设计模式 17｜Spring 源码，一次确认收货经过哪些代理和监听器？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-17-spring.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-17-spring.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>以 Spring Framework 6.2.0 为例，把容器启动、MVC 适配、AOP 拦截链、事务提交和事件通知串起来。用同类调用与监听器异常推演实际结果。</description>
+      <title>Java 集合面试题总结（下）</title>
+      <link>https://fanyongqing7.github.io/blog/study-007-collections.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-007-collections.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>HashMap 和 Hashtable 有什么区别？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>Spring</category>
-      <category>Spring AOP</category>
-      <category>事务</category>
+      <category>集合</category>
     </item>
     <item>
-      <title>设计模式 18｜MyBatis 源码，调用两次 Mapper 为什么只见一次 SQL？</title>
-      <link>https://fanyongqing7.github.io/blog/dp-18-mybatis.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-18-mybatis.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>沿 MyBatis 3.5.19 的一次 selectOne 追踪 Mapper 代理、执行器组装、两级缓存、插件顺序与参数绑定。用断点区分命中的是哪一层缓存，以及哪些调用不会经过插件。</description>
+      <title>集合使用注意事项与 ArrayList / HashMap / ConcurrentHashMap / CopyOnWriteArrayList 源码</title>
+      <link>https://fanyongqing7.github.io/blog/study-008-collections.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-008-collections.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>为什么集合判空要用 isEmpty() 而不是 size() == 0？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>MyBatis</category>
-      <category>动态代理</category>
-      <category>缓存</category>
+      <category>集合</category>
     </item>
     <item>
-      <title>设计模式 19｜业务场景设计｜从多渠道支付推演 14 道选型题</title>
-      <link>https://fanyongqing7.github.io/blog/dp-19-scenarios.html</link>
-      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/dp-19-scenarios.html</guid>
-      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-      <description>从一笔结果未知的支付开始，拆分路由、适配、校验和事件通知。再把同一套判断方法用到导入、审批、优惠、风控等常见面试场景。</description>
+      <title>LinkedHashMap / ArrayBlockingQueue / PriorityQueue / DelayQueue 源码</title>
+      <link>https://fanyongqing7.github.io/blog/study-009-collections.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-009-collections.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>LinkedHashMap 与 HashMap 有什么区别？它有哪些特性？</description>
       <category>Java</category>
-      <category>设计模式</category>
-      <category>业务设计</category>
-      <category>支付</category>
-      <category>系统设计</category>
+      <category>集合</category>
+    </item>
+    <item>
+      <title>线程与进程基础（并发面试题·上）</title>
+      <link>https://fanyongqing7.github.io/blog/study-010-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-010-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>线程和进程是什么关系？为什么虚拟机和本地方法栈是线程私有的？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>volatile 与 JMM（并发面试题·中）</title>
+      <link>https://fanyongqing7.github.io/blog/study-011-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-011-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>volatile 如何保证可见性？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>锁与同步（并发面试题·中）</title>
+      <link>https://fanyongqing7.github.io/blog/study-012-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-012-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>悲观锁和乐观锁的区别与实现方式？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>ThreadLocal 进阶（并发面试题·下）</title>
+      <link>https://fanyongqing7.github.io/blog/study-013-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-013-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>ThreadLocal 的值到底存在哪里？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>线程池深度（并发面试题·下）</title>
+      <link>https://fanyongqing7.github.io/blog/study-014-thread-pool.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-014-thread-pool.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>线程池的核心线程会被回收吗？空闲时处于什么状态？</description>
+      <category>Java</category>
+      <category>线程池</category>
+    </item>
+    <item>
+      <title>Future 与异步编排（并发面试题·下）</title>
+      <link>https://fanyongqing7.github.io/blog/study-015-async.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-015-async.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Future 有什么用？有什么局限？CompletableFuture 补了什么？</description>
+      <category>Java</category>
+      <category>异步编程</category>
+    </item>
+    <item>
+      <title>AQS 派生同步工具（并发面试题·下）</title>
+      <link>https://fanyongqing7.github.io/blog/study-016-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-016-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Semaphore 有什么用？原理是什么？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>锁的本质与分类（java-lock）</title>
+      <link>https://fanyongqing7.github.io/blog/study-017-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-017-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>一把锁到底保护什么？为什么说「对象被加锁就安全了」是错的？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>乐观锁与悲观锁（optimistic-lock-and-pessimistic-lock）</title>
+      <link>https://fanyongqing7.github.io/blog/study-018-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-018-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>悲观锁和乐观锁的核心区别是什么？</description>
+      <category>Java</category>
+      <category>并发</category>
+    </item>
+    <item>
+      <title>CAS 详解（cas）</title>
+      <link>https://fanyongqing7.github.io/blog/study-019-concurrency.html</link>
+      <guid isPermaLink="true">https://fanyongqing7.github.io/blog/study-019-concurrency.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>Java 中 CAS 是如何实现的？</description>
+      <category>Java</category>
+      <category>并发</category>
     </item>
   </channel>
 </rss>
