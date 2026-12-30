@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>页面未找到 · Hello xhxy</title>
+<title>页面未找到 · Hello fanyq</title>
+<!-- 缺页地址可能嵌套多层，图标始终从站点根目录加载。 -->
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
 <script>
-  // 旧项目与根站的历史书签共用映射，只移除路径开头的旧项目名。
-  const pathname = location.pathname.replace(/^\/hello-xhxy\//, "/");
+  // 改名前后的项目站共用根站映射，只移除路径开头完整匹配的仓库名。
+  const pathname = location.pathname.replace(/^\/hello-(?:xhxy|fanyq)\//, "/");
   // 旧的工具与面试合并入口已拆为相邻两组，旧书签直接定位到这两组所在的首页区域。
   if (pathname === "/blog/category-tools-career.html") {
     location.replace("/index.html#group-tools");
+  } else if (pathname !== location.pathname && /^\/(?:index\.html|blog\/(?:[a-z][a-z\d-]*\.html)?)?$/.test(pathname)) {
+    // 仓库改名后旧书签可能落入根站 404，仅恢复首页和扁平博客路径，避免站外跳转及根站重复跳转。
+    location.replace(pathname + location.search + location.hash);
   }
   // 兼容曾经公开的总览和 11 个章节地址，其余未知页面保留正常的 404。
   const oldPage = /^\/java-guide(?:\/(?:index\.html|chapter-(0[1-9]|1[01])\.html)?)?$/.exec(pathname);
