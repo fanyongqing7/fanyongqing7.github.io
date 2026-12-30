@@ -1404,6 +1404,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fanyongqing7.github.io/blog/customer-service-agent-design.html</loc>
+    <lastmod>2026-11-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fanyongqing7.github.io/blog/agent-knowledge-lifecycle.html</loc>
     <lastmod>2026-11-13</lastmod>
     <priority>0.8</priority>
@@ -1420,6 +1425,11 @@
   </url>
   <url>
     <loc>https://fanyongqing7.github.io/blog/agent-context-overflow.html</loc>
+    <lastmod>2026-11-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/ai-platform-full-stack.html</loc>
     <lastmod>2026-11-03</lastmod>
     <priority>0.8</priority>
   </url>
@@ -1454,8 +1464,73 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-cms-collector.html</loc>
+    <lastmod>2026-05-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-gc-object-lifecycle.html</loc>
+    <lastmod>2026-04-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fanyongqing7.github.io/blog/langgraph-production-handbook.html</loc>
     <lastmod>2026-04-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/aqs-principles.html</loc>
+    <lastmod>2026-03-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/synchronized-monitor.html</loc>
+    <lastmod>2026-03-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-memory-loading-gc.html</loc>
+    <lastmod>2026-01-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-memory-and-gc-tuning.html</loc>
+    <lastmod>2025-06-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/netty-network-guide.html</loc>
+    <lastmod>2024-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/java-nio-guide.html</loc>
+    <lastmod>2024-11-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-runtime-data-areas.html</loc>
+    <lastmod>2024-11-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/redis-cache-consistency.html</loc>
+    <lastmod>2024-04-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-method-area-metaspace.html</loc>
+    <lastmod>2024-01-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/jvm-class-loading.html</loc>
+    <lastmod>2022-11-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/threadlocal-internals.html</loc>
+    <lastmod>2022-11-07</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1466,6 +1541,21 @@
   <url>
     <loc>https://fanyongqing7.github.io/blog/redis-core-knowledge.html</loc>
     <lastmod>2021-05-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/concurrenthashmap-java8.html</loc>
+    <lastmod>2021-02-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/java-object-copy.html</loc>
+    <lastmod>2018-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanyongqing7.github.io/blog/synchronized-lock-optimization.html</loc>
+    <lastmod>2018-11-28</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
