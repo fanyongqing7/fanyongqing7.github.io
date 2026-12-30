@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,7 +81,7 @@
       <h1>执行计划 EXPLAIN 分析</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1599 字</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1467 字</span>
         <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 4 分钟</span>
       </p>
       <div class="post-tags">
@@ -98,7 +96,7 @@
   <article class="post">
     <div class="post-body"><h2 id="q-698">什么是执行计划？EXPLAIN 会真正执行 SQL 吗？</h2>
 
-<p><strong>解答：</strong>执行计划是指一条 SQL 经过 MySQL <strong>查询优化器</strong>优化后的具体执行方式，通过它可以了解表的查询顺序、操作类型、可能命中的索引、实际命中的索引、每张表被查询的行数等，主要用于 SQL 性能分析与优化。标准 <code>EXPLAIN</code> <strong>并不会真正执行语句</strong>，而是由优化器分析语句、找出最优方案并显示信息，适用于 SELECT、DELETE、INSERT、REPLACE、UPDATE（分析 SELECT 最多）。MySQL 8.0.18 引入了 <code>EXPLAIN ANALYZE</code>，它会<strong>真正执行</strong>查询并输出每一步的实际耗时与行数，比标准 EXPLAIN 的估算值更可靠，适合在测试环境深挖慢查询；<code>EXPLAIN FORMAT=JSON</code> 则输出优化器成本模型数据（如 <code>query_cost</code>），在多表 JOIN/子查询调优时更有用。</p>
+<p><strong>解答：</strong>执行计划是指一条 SQL 经过 MySQL <strong>查询优化器</strong>优化后的具体执行方式，通过它可以了解表的查询顺序、操作类型、可能命中的索引、计划采用的索引、预计检查的行数等，主要用于 SQL 性能分析与优化。普通 <code>EXPLAIN</code> 用于查看优化器选出的估计计划，通常无需完整执行目标语句，适用于 SELECT、DELETE、INSERT、REPLACE、UPDATE（分析 SELECT 最多）。MySQL 8.0.18 引入了 <code>EXPLAIN ANALYZE</code>，它会<strong>真正执行</strong>查询并输出每一步的实际耗时与行数，比标准 EXPLAIN 的估算值更可靠，适合在测试环境深挖慢查询；<code>EXPLAIN FORMAT=JSON</code> 则输出优化器成本模型数据（如 <code>query_cost</code>），在多表 JOIN/子查询调优时更有用。</p>
 
 <p><strong>追问：</strong>为什么 EXPLAIN 的估算行数有时和真实行数差很多？</p>
 
@@ -106,7 +104,7 @@
 
 <h2 id="q-699">EXPLAIN 的 id 和 select_type 怎么读？</h2>
 
-<p><strong>解答：</strong><code>id</code> 是 SELECT 标识符，用于标识每个 SELECT 的执行顺序：<strong>id 相同</strong>表示从上往下依次执行（常见于多表 JOIN）；<strong>id 不同</strong>表示 id 值越大执行优先级越高（子查询先于外层查询执行）。<code>select_type</code> 表示查询类型，用于区分普通查询、联合查询、子查询：<code>SIMPLE</code> 是不含 UNION 或子查询的简单查询；<code>PRIMARY</code> 是包含子查询或其他部分时被标记的外层 SELECT；<code>SUBQUERY</code> 是子查询中的第一个 SELECT。<code>table</code> 列除了真实表名，还可能出现 <code>&lt;unionM,N&gt;</code>（引用 id 为 M、N 的 UNION 结果）、<code>&lt;derivedN&gt;</code>（引用 id 为 N 的派生表，可能来自 FROM 子查询）、<code>&lt;subqueryN&gt;</code>（物化子查询结果）。</p>
+<p><strong>解答：</strong><code>id</code> 标识查询块，同一个查询块中的表通常有相同的 id。优化器可能合并、物化或改写子查询，<strong>不能按 id 大小推断执行先后</strong>。结合树形计划里的父子关系和实际循环次数判断。<code>select_type</code> 表示查询类型，用于区分普通查询、联合查询、子查询：<code>SIMPLE</code> 是不含 UNION 或子查询的简单查询；<code>PRIMARY</code> 是包含子查询或其他部分时被标记的外层 SELECT；<code>SUBQUERY</code> 是子查询中的第一个 SELECT。<code>table</code> 列除了真实表名，还可能出现 <code>&lt;unionM,N&gt;</code>（引用 id 为 M、N 的 UNION 结果）、<code>&lt;derivedN&gt;</code>（引用 id 为 N 的派生表，可能来自 FROM 子查询）、<code>&lt;subqueryN&gt;</code>（物化子查询结果）。</p>
 
 <p><strong>追问：</strong>出现 <code>&lt;derived2&gt;</code> 通常意味着什么性能问题？</p>
 
@@ -114,7 +112,7 @@
 
 <h2 id="q-700">type 列的优劣顺序是怎样的？各值含义是什么？</h2>
 
-<p><strong>解答：</strong>从最优到最差为：<code>system &gt; const &gt; eq_ref &gt; ref &gt; fulltext &gt; ref_or_null &gt; index_merge &gt; unique_subquery &gt; index_subquery &gt; range &gt; index &gt; ALL</code>；经验法则是至少达到 <code>system</code>/<code>const</code>/<code>eq_ref</code>/<code>ref</code>/<code>range</code> 算优秀，<code>index_merge</code>/<code>index</code> 需关注，<code>ALL</code> 需优化。含义上：<code>const</code> 表示最多只有一行匹配（用主键或唯一索引的全部字段做等值条件）；<code>eq_ref</code> 表示连表时前一张表的行在当前表中只有一行对应，常用于主键或唯一非空索引的全字段连接；<code>ref</code> 表示使用普通索引、可能匹配多行；<code>range</code> 是索引范围查询；<code>index</code> 是 Full Index Scan（遍历整棵索引树）；<code>ALL</code> 是全表扫描。注意该排序只反映<strong>单表访问效率</strong>，<code>type=ref</code> 配合大量回表可能比 <code>type=index</code> 的覆盖索引更慢。<code>index_merge</code> 会在 Extra 显示 <code>Using union/sort_union/intersection</code>。</p>
+<p><strong>解答：</strong><code>type</code> 描述访问方式。<code>system</code> 是只有一行的特殊 const 表，<code>const</code> 通常按主键或唯一键常量定位至多一行。<code>eq_ref</code> 对前面表的每组组合按唯一非空键匹配至多一行。<code>ref</code> 按索引等值查找，可能返回多行。<code>ref_or_null</code> 还会查 NULL。<code>range</code> 做范围访问，<code>index_merge</code> 合并同表多个索引扫描结果，<code>index</code> 是全索引扫描，<code>ALL</code> 是全表扫描。另有全文检索的 <code>fulltext</code> 和部分 IN 子查询的 <code>unique_subquery</code>、<code>index_subquery</code>。<strong>不能据此给实际耗时排固定顺序。</strong>小表全扫可能很便宜，反复执行的 ref 查找却可能产生大量回表。结合实际行数、循环次数和耗时判断。</p>
 
 <p><strong>追问：</strong>为什么 <code>type=index</code> 也不一定安全？</p>
 
@@ -122,7 +120,7 @@
 
 <h2 id="q-701">possible_keys、key、key_len、rows 该怎么看？</h2>
 
-<p><strong>解答：</strong><code>possible_keys</code> 是可能用到的索引，为 NULL 说明没有候选索引，需要检查 WHERE 中的列考虑加索引；<code>key</code> 是<strong>实际使用</strong>的索引，为 NULL 表示未用到索引；<code>key_len</code> 是实际使用的索引最大长度，用联合索引时可能是多个列长度之和，在满足需求的前提下越短越好（key 为 NULL 时它也为 NULL）。<code>rows</code> 是根据统计信息与索引选用情况<strong>估算</strong>的需读取行数，越小越好，但它是估算值而非精确值：InnoDB 的统计信息基于对索引页的随机采样，采样页数由 <code>innodb_stats_persistent_sample_pages</code> 控制（默认 <strong>20 页</strong>），在数据频繁变动或批量导入后，估算值与真实行数的偏差可能达到 <strong>10%~50% 甚至更大</strong>。</p>
+<p><strong>解答：</strong><code>possible_keys</code> 列出用于查找行的候选索引，<code>key</code> 表示计划选择的索引。为覆盖查询而扫描的索引可能不在候选查找列表中。<code>key_len</code> 是计划使用的键长度，以字节计，受列类型、字符集、变长编码和可空性影响。它有助于推断用到哪些键列，不能单凭长短评估效率。<code>rows</code> 是预计检查的行数，嵌套循环还要考虑内层被调用多少次。统计采样、数据倾斜与列间相关性都可能造成估算偏差。参见<a href="./mysql-09-optimization.html#analyze">实际行数与 loops 的算例</a>。</p>
 
 <p><strong>追问：</strong>发现 rows 估算严重失真时怎么处理？</p>
 
@@ -130,7 +128,7 @@
 
 <h2 id="q-702">filtered 和 Extra 里的关键信息怎么解读？</h2>
 
-<p><strong>解答：</strong><code>filtered</code> 表示存储引擎返回的数据在 Server 层经 WHERE 条件过滤后<strong>估算</strong>留存的占比（0~100），计算公式为 <code>过滤后行数 / 存储引擎返回行数 × 100</code>：等于 100 表示引擎返回的行都满足条件（理想），小于 100 表示部分行被 Server 层过滤掉，说明<strong>索引未能覆盖全部查询条件</strong>。<code>Extra</code> 的常见值：<code>Using filesort</code> 表示无法用索引完成 ORDER BY/GROUP BY，需要额外排序（结果集在 <code>sort_buffer_size</code> 以内时内存排序，超出则用临时磁盘文件；它只是历史名称，不代表一定产生磁盘 I/O）；<code>Using temporary</code> 表示需要创建临时表，常见于 ORDER BY 与 GROUP BY；<code>Using index</code> 表示使用了<strong>覆盖索引</strong>、不用回表、效率非常高。</p>
+<p><strong>解答：</strong><code>filtered</code> 是预计经过表条件过滤后保留的百分比。若 rows 为 2,000、filtered 为 5%，预计保留 100 行供后续处理。100 表示预计不会再过滤掉记录，即使全表扫描也可能达到 100。不能凭这个值判断索引是否覆盖。<code>Extra</code> 中的 <code>Using filesort</code> 表示需要额外排序，<code>Using temporary</code> 提示使用内部临时表，两者都不能单独证明发生磁盘 I/O。<code>Using index</code> 通常表示索引覆盖所需列，仍要看扫描量。</p>
 
 <p><strong>追问：</strong><code>Using index</code> 与 <code>Using index condition</code> 分别代表什么？</p>
 

@@ -7,12 +7,12 @@
   <!-- 按页面层级定位同一只柴犬，支持 SVG 的浏览器可直接缩放矢量图标。 -->
   <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <meta name="description" content="数据库与中间件 · 消息队列，2 篇面试文章。">
+  <meta name="description" content="数据库与中间件 · 消息队列，9 篇文章，2 篇面试文章。">
   <link rel="canonical" href="https://fanyongqing7.github.io/blog/category-mq.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hello fanyq">
   <meta property="og:title" content="消息队列 · Hello fanyq">
-  <meta property="og:description" content="数据库与中间件 · 消息队列，2 篇面试文章。">
+  <meta property="og:description" content="数据库与中间件 · 消息队列，9 篇文章，2 篇面试文章。">
   <meta property="og:url" content="https://fanyongqing7.github.io/blog/category-mq.html">
   <meta name="theme-color" content="#163f76">
   <!-- 在样式表生效前恢复上次的选择，避免夜间阅读时翻页先闪出白底。 -->
@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,19 +77,125 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>消息队列</h1><p><a href="./category-database.html">数据库与中间件</a> · 2 篇面试文章</p></div>
+    <div class="cover-text"><a href="../index.html#group-database"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>数据库与中间件</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="数据库与中间件分类"><a href="./category-database.html">全部<span>3 篇 · 面试 47</span></a><a href="./category-mysql.html">MySQL<span>面试 23</span></a><a href="./category-redis.html">Redis<span>3 篇 · 面试 16</span></a><a href="./category-mq.html" aria-current="page">消息队列<span>面试 2</span></a><a href="./category-elasticsearch.html">Elasticsearch<span>面试 2</span></a><a href="./category-mongodb.html">MongoDB<span>面试 4</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-mq">消息队列<span>2 篇</span></a></div>
-</nav>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-database">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+<aside class="category-rail" data-category="database">
+  <a class="category-emblem" href="./category-database.html" aria-label="数据库与中间件全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="数据库与中间件专题"><a href="./category-database.html">全部</a><a href="./category-mysql.html">MySQL</a><a href="./category-redis.html">Redis</a><a href="./category-mq.html" aria-current="page">消息队列</a><a href="./category-elasticsearch.html">Elasticsearch</a><a href="./category-mongodb.html">MongoDB</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>消息队列</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="category-posts">
+  <h3><svg aria-hidden="true"><use href="#i-read"/></svg>文章<span class="category-count">9</span><a class="skip-interviews" href="#related">跳到面试专题 ↓</a></h3>
+  <ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="消息队列|MQ|Kafka|RocketMQ|RabbitMQ|学习路线" data-search="消息队列学习地图｜从一笔支付读懂 Kafka、RocketMQ 和 RabbitMQ 沿着一笔支付追踪事件的发送、存储与消费。八篇文章覆盖 MQ 基础、可靠性、三种中间件、分布式一致性和线上排障，附两周学习顺序、故障推演与口述练习。 消息队列 MQ Kafka RocketMQ RabbitMQ 学习路线">
+      <h4 class="post-title"><a href="./mq-00-guide.html">消息队列学习地图｜从一笔支付读懂 Kafka、RocketMQ 和 RabbitMQ</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=MQ">MQ</a> / <a href="./index.html?tag=Kafka">Kafka</a> / <a href="./index.html?tag=RocketMQ">RocketMQ</a> / <a href="./index.html?tag=RabbitMQ">RabbitMQ</a> / <a href="./index.html?tag=%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF">学习路线</a></span>
+      </div>
+      <p class="post-summary">沿着一笔支付追踪事件的发送、存储与消费。八篇文章覆盖 MQ 基础、可靠性、三种中间件、分布式一致性和线上排障，附两周学习顺序、故障推演与口述练习。</p>
+      <a class="read-more" href="./mq-00-guide.html" aria-label="阅读全文：消息队列学习地图｜从一笔支付读懂 Kafka、RocketMQ 和 RabbitMQ">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|MQ|异步处理|系统设计" data-search="消息队列 01｜支付成功后，哪些工作值得交给 MQ？ 把一条支付链路拆成必须当场完成的操作和可延后的工作，算清异步节省了多少等待、削峰留下了多少积压，再比较线程池、RPC 与三种消息中间件。 消息队列 MQ 异步处理 系统设计">
+      <h4 class="post-title"><a href="./mq-01-basics.html">消息队列 01｜支付成功后，哪些工作值得交给 MQ？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=MQ">MQ</a> / <a href="./index.html?tag=%E5%BC%82%E6%AD%A5%E5%A4%84%E7%90%86">异步处理</a> / <a href="./index.html?tag=%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1">系统设计</a></span>
+      </div>
+      <p class="post-summary">把一条支付链路拆成必须当场完成的操作和可延后的工作，算清异步节省了多少等待、削峰留下了多少积压，再比较线程池、RPC 与三种消息中间件。</p>
+      <a class="read-more" href="./mq-01-basics.html" aria-label="阅读全文：消息队列 01｜支付成功后，哪些工作值得交给 MQ？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|MQ|消费者组|发布订阅|Offset" data-search="消息队列 02｜一条消息由谁消费？从队列、分区到消费位点 一笔支付要同时发积分、发通知，积分服务又有两个实例。沿着事件的去向认识 Producer、Broker、Consumer，手算分区分配和重启后的读取位置。 消息队列 MQ 消费者组 发布订阅 Offset">
+      <h4 class="post-title"><a href="./mq-02-concepts.html">消息队列 02｜一条消息由谁消费？从队列、分区到消费位点</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=MQ">MQ</a> / <a href="./index.html?tag=%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84">消费者组</a> / <a href="./index.html?tag=%E5%8F%91%E5%B8%83%E8%AE%A2%E9%98%85">发布订阅</a> / <a href="./index.html?tag=Offset">Offset</a></span>
+      </div>
+      <p class="post-summary">一笔支付要同时发积分、发通知，积分服务又有两个实例。沿着事件的去向认识 Producer、Broker、Consumer，手算分区分配和重启后的读取位置。</p>
+      <a class="read-more" href="./mq-02-concepts.html" aria-label="阅读全文：消息队列 02｜一条消息由谁消费？从队列、分区到消费位点">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|可靠性|幂等|顺序消息|死信队列" data-search="消息队列 03｜消息可靠性：从一次宕机看丢失、重复与乱序 把宕机点放在业务提交和消费确认之间，推导消息投递语义、幂等、顺序、重试与死信。对照 Kafka、RocketMQ 和 RabbitMQ，分清哪些判断能通用。 消息队列 可靠性 幂等 顺序消息 死信队列">
+      <h4 class="post-title"><a href="./mq-03-reliability.html">消息队列 03｜消息可靠性：从一次宕机看丢失、重复与乱序</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=%E5%8F%AF%E9%9D%A0%E6%80%A7">可靠性</a> / <a href="./index.html?tag=%E5%B9%82%E7%AD%89">幂等</a> / <a href="./index.html?tag=%E9%A1%BA%E5%BA%8F%E6%B6%88%E6%81%AF">顺序消息</a> / <a href="./index.html?tag=%E6%AD%BB%E4%BF%A1%E9%98%9F%E5%88%97">死信队列</a></span>
+      </div>
+      <p class="post-summary">把宕机点放在业务提交和消费确认之间，推导消息投递语义、幂等、顺序、重试与死信。对照 Kafka、RocketMQ 和 RabbitMQ，分清哪些判断能通用。</p>
+      <a class="read-more" href="./mq-03-reliability.html" aria-label="阅读全文：消息队列 03｜消息可靠性：从一次宕机看丢失、重复与乱序">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|Kafka|消费者组|消息可靠性" data-search="消息队列 04｜Kafka 核心原理，从分区写入到消费位点 支付事件写到了分区 1 的 offset 42，为什么积分仍会漏发或重发？沿着 Kafka 4.1 的写入、复制和消费流程，推演 ISR 变化、分区交接与事务边界。 消息队列 Kafka 消费者组 消息可靠性">
+      <h4 class="post-title"><a href="./mq-04-kafka.html">消息队列 04｜Kafka 核心原理，从分区写入到消费位点</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=Kafka">Kafka</a> / <a href="./index.html?tag=%E6%B6%88%E8%B4%B9%E8%80%85%E7%BB%84">消费者组</a> / <a href="./index.html?tag=%E6%B6%88%E6%81%AF%E5%8F%AF%E9%9D%A0%E6%80%A7">消息可靠性</a></span>
+      </div>
+      <p class="post-summary">支付事件写到了分区 1 的 offset 42，为什么积分仍会漏发或重发？沿着 Kafka 4.1 的写入、复制和消费流程，推演 ISR 变化、分区交接与事务边界。</p>
+      <a class="read-more" href="./mq-04-kafka.html" aria-label="阅读全文：消息队列 04｜Kafka 核心原理，从分区写入到消费位点">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|RocketMQ|顺序消息|延迟消息|事务消息" data-search="消息队列 05｜RocketMQ 如何存消息、保顺序、定时投递和回查事务 订单已支付，为什么积分服务还看不到消息？沿着 RocketMQ 的存储索引、消息组、定时投递和半消息回查，区分消息写入、允许投递和业务完成三个时刻。 消息队列 RocketMQ 顺序消息 延迟消息 事务消息">
+      <h4 class="post-title"><a href="./mq-05-rocketmq.html">消息队列 05｜RocketMQ 如何存消息、保顺序、定时投递和回查事务</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=RocketMQ">RocketMQ</a> / <a href="./index.html?tag=%E9%A1%BA%E5%BA%8F%E6%B6%88%E6%81%AF">顺序消息</a> / <a href="./index.html?tag=%E5%BB%B6%E8%BF%9F%E6%B6%88%E6%81%AF">延迟消息</a> / <a href="./index.html?tag=%E4%BA%8B%E5%8A%A1%E6%B6%88%E6%81%AF">事务消息</a></span>
+      </div>
+      <p class="post-summary">订单已支付，为什么积分服务还看不到消息？沿着 RocketMQ 的存储索引、消息组、定时投递和半消息回查，区分消息写入、允许投递和业务完成三个时刻。</p>
+      <a class="read-more" href="./mq-05-rocketmq.html" aria-label="阅读全文：消息队列 05｜RocketMQ 如何存消息、保顺序、定时投递和回查事务">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|RabbitMQ|消息路由|死信队列" data-search="消息队列 06｜RabbitMQ 的路由、确认、死信与高可用 支付服务收到发布确认，积分到账，通知队列却没收到消息。用三条路由键复盘漏投，再推演手动确认、TTL 重试和三副本队列的故障边界。 消息队列 RabbitMQ 消息路由 死信队列">
+      <h4 class="post-title"><a href="./mq-06-rabbitmq.html">消息队列 06｜RabbitMQ 的路由、确认、死信与高可用</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=RabbitMQ">RabbitMQ</a> / <a href="./index.html?tag=%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1">消息路由</a> / <a href="./index.html?tag=%E6%AD%BB%E4%BF%A1%E9%98%9F%E5%88%97">死信队列</a></span>
+      </div>
+      <p class="post-summary">支付服务收到发布确认，积分到账，通知队列却没收到消息。用三条路由键复盘漏投，再推演手动确认、TTL 重试和三副本队列的故障边界。</p>
+      <a class="read-more" href="./mq-06-rabbitmq.html" aria-label="阅读全文：消息队列 06｜RabbitMQ 的路由、确认、死信与高可用">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|分布式事务|本地消息表|最终一致性|幂等" data-search="消息队列 07｜分布式一致性：支付已成功，积分为什么没到账？ 分别在写库、发布、回执和消费后模拟宕机。对比本地消息表与事务消息，用支付凭证、积分流水和一次对账练习找出漏发、重复和需要冲正的记录。 消息队列 分布式事务 本地消息表 最终一致性 幂等">
+      <h4 class="post-title"><a href="./mq-07-consistency.html">消息队列 07｜分布式一致性：支付已成功，积分为什么没到账？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1">分布式事务</a> / <a href="./index.html?tag=%E6%9C%AC%E5%9C%B0%E6%B6%88%E6%81%AF%E8%A1%A8">本地消息表</a> / <a href="./index.html?tag=%E6%9C%80%E7%BB%88%E4%B8%80%E8%87%B4%E6%80%A7">最终一致性</a> / <a href="./index.html?tag=%E5%B9%82%E7%AD%89">幂等</a></span>
+      </div>
+      <p class="post-summary">分别在写库、发布、回执和消费后模拟宕机。对比本地消息表与事务消息，用支付凭证、积分流水和一次对账练习找出漏发、重复和需要冲正的记录。</p>
+      <a class="read-more" href="./mq-07-consistency.html" aria-label="阅读全文：消息队列 07｜分布式一致性：支付已成功，积分为什么没到账？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="消息队列|消息积压|性能调优|故障排查|监控" data-search="消息队列 08｜百万条消息积压，先扩容还是先查下游？ 从一场积分到账延迟推演净消化速度、消费者扩容、热点分区、乱序与消息回溯。读懂 Kafka Lag 和 RabbitMQ 未确认数，设计能验证效果、能撤回的调优步骤。 消息队列 消息积压 性能调优 故障排查 监控">
+      <h4 class="post-title"><a href="./mq-08-operations.html">消息队列 08｜百万条消息积压，先扩容还是先查下游？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97">消息队列</a> / <a href="./index.html?tag=%E6%B6%88%E6%81%AF%E7%A7%AF%E5%8E%8B">消息积压</a> / <a href="./index.html?tag=%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98">性能调优</a> / <a href="./index.html?tag=%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5">故障排查</a> / <a href="./index.html?tag=%E7%9B%91%E6%8E%A7">监控</a></span>
+      </div>
+      <p class="post-summary">从一场积分到账延迟推演净消化速度、消费者扩容、热点分区、乱序与消息回溯。读懂 Kafka Lag 和 RabbitMQ 未确认数，设计能验证效果、能撤回的调优步骤。</p>
+      <a class="read-more" href="./mq-08-operations.html" aria-label="阅读全文：消息队列 08｜百万条消息积压，先扩容还是先查下游？">阅读全文 →</a>
+    </li></ol>
+</section>
+<section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topic-mq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">2</span></a></h3>
+  <ol class="interview-list"><li data-search="Redis Stream 消息队列 Redis 到底能不能做消息队列？生产级 MQ 需要具备哪些核心能力？ 数据库 Redis"><a href="./study-130-redis.html" class="interview-link"><span>Redis Stream 消息队列</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="6. Kafka 开启事务后，为什么数据库仍可能重复扣款？ 消费者处理 Kafka 消息，更新 MySQL 并提交消费位点。进程在数据库提交后、位点提交前崩溃，会发生什么？ 面试自测 Kafka"><a href="./study-235-kafka.html" class="interview-link"><span>6. Kafka 开启事务后，为什么数据库仍可能重复扣款？</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-database">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

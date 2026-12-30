@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,7 +81,7 @@
       <h1>事务隔离级别实操演示</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1193 字</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1172 字</span>
         <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 3 分钟</span>
       </p>
       <div class="post-tags">
@@ -122,7 +120,7 @@
 
 <h2 id="q-680">解决幻读有哪几种方式？</h2>
 
-<p><strong>解答：</strong>核心思想是<strong>一个事务在操作某张表数据时，不允许另一个事务新增或删除这张表中的数据</strong>，主要有三种做法：1）把事务隔离级别提升为 <code>SERIALIZABLE</code>；2）在可重复读级别下给事务操作的表加<strong>表锁</strong>（简单但并发送差）；3）在可重复读级别下使用 <code>Next-Key Lock（Record Lock + Gap Lock）</code>，这也是 InnoDB 默认采用的方式——当前读时既锁住读到的记录又锁住其间隙，不允许其他事务在范围内插入。实际工作中应尽量避免同一事务内混用快照读与当前读。</p>
+<p><strong>解答：</strong>先区分两种需求。InnoDB RR 同一事务内的普通一致性读通常复用快照，其他事务后来提交的插入不会突然进入此快照。若需要保护一段范围后再写，应用合适索引并在显式事务中进行锁定读，RR 可用临键锁等保护扫描区间。完整唯一键等值命中与查空的保护范围不同。也可评估 SERIALIZABLE 的并发代价。防止重复提交优先用唯一约束，通常不必锁整表。参见<a href="./mysql-07-locks.html#matrix">加锁推演</a>。</p>
 
 <p><strong>追问：</strong>表锁方案在高并发下为什么不可行？</p>
 

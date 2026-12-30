@@ -7,12 +7,12 @@
   <!-- 按页面层级定位同一只柴犬，支持 SVG 的浏览器可直接缩放矢量图标。 -->
   <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <meta name="description" content="架构与工程，29 篇面试文章。">
+  <meta name="description" content="架构与工程，22 篇文章，29 篇面试文章。">
   <link rel="canonical" href="https://fanyongqing7.github.io/blog/category-architecture.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hello fanyq">
   <meta property="og:title" content="架构与工程 · Hello fanyq">
-  <meta property="og:description" content="架构与工程，29 篇面试文章。">
+  <meta property="og:description" content="架构与工程，22 篇文章，29 篇面试文章。">
   <meta property="og:url" content="https://fanyongqing7.github.io/blog/category-architecture.html">
   <meta name="theme-color" content="#163f76">
   <!-- 在样式表生效前恢复上次的选择，避免夜间阅读时翻页先闪出白底。 -->
@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,19 +77,282 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>架构与工程</h1><p>29 篇面试文章</p></div>
+    <div class="cover-text"><a href="../index.html#group-architecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>架构与工程</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="架构与工程分类"><a href="./category-architecture.html" aria-current="page">全部<span>面试 29</span></a><a href="./category-design-patterns.html">设计模式<span>面试 1</span></a><a href="./category-distributed.html">分布式系统<span>面试 6</span></a><a href="./category-system-design.html">系统设计<span>面试 9</span></a><a href="./category-high-availability.html">高并发与高可用<span>面试 3</span></a><a href="./category-security.html">安全与认证<span>面试 10</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-design-patterns">设计模式<span>1 篇</span></a><a href="./category-interview.html#topic-distributed">分布式系统<span>6 篇</span></a><a href="./category-interview.html#topic-system-design">系统设计<span>9 篇</span></a><a href="./category-interview.html#topic-high-availability">高并发与高可用<span>3 篇</span></a><a href="./category-interview.html#topic-security">安全与认证<span>10 篇</span></a></div>
-</nav>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-architecture">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+<aside class="category-rail" data-category="architecture">
+  <a class="category-emblem" href="./category-architecture.html" aria-label="架构与工程全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="架构与工程专题"><a href="./category-architecture.html" aria-current="page">全部</a><a href="./category-design-patterns.html">设计模式</a><a href="./category-distributed.html">分布式系统</a><a href="./category-system-design.html">系统设计</a><a href="./category-high-availability.html">高并发与高可用</a><a href="./category-security.html">安全与认证</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>全部专题</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="category-posts">
+  <h3><svg aria-hidden="true"><use href="#i-read"/></svg>文章<span class="category-count">22</span><a class="skip-interviews" href="#related">跳到面试专题 ↓</a></h3>
+  <ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="Java|设计模式|学习路线|Java 后端" data-search="设计模式复习地图｜Java 后端七天计划与 21 篇实战 Java 后端设计模式面试复习入口。七天串起七大原则、GoF 23 种模式、13 组对比、JDK、Spring、MyBatis 源码和 14 道业务场景题，含 11 个 Java 17 实验、97 道折叠追问。 Java 设计模式 学习路线 Java 后端">
+      <h4 class="post-title"><a href="./dp-00-guide.html">设计模式复习地图｜Java 后端七天计划与 21 篇实战</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF">学习路线</a> / <a href="./index.html?tag=Java%20%E5%90%8E%E7%AB%AF">Java 后端</a></span>
+      </div>
+      <p class="post-summary">Java 后端设计模式面试复习入口。七天串起七大原则、GoF 23 种模式、13 组对比、JDK、Spring、MyBatis 源码和 14 道业务场景题，含 11 个 Java 17 实验、97 道折叠追问。</p>
+      <a class="read-more" href="./dp-00-guide.html" aria-label="阅读全文：设计模式复习地图｜Java 后端七天计划与 21 篇实战">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|面向对象|GoF" data-search="设计模式 01｜从一条免邮规则理解 23 种模式 从“满 100 元免运费”推演三次需求变化，理解创建型、结构型、行为型模式的分工。附 23 种模式索引、类图读法和面试时判断过度设计的办法。 Java 设计模式 面向对象 GoF">
+      <h4 class="post-title"><a href="./dp-01-basics.html">设计模式 01｜从一条免邮规则理解 23 种模式</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1">面向对象</a> / <a href="./index.html?tag=GoF">GoF</a></span>
+      </div>
+      <p class="post-summary">从“满 100 元免运费”推演三次需求变化，理解创建型、结构型、行为型模式的分工。附 23 种模式索引、类图读法和面试时判断过度设计的办法。</p>
+      <a class="read-more" href="./dp-01-basics.html" aria-label="阅读全文：设计模式 01｜从一条免邮规则理解 23 种模式">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|SOLID|重构" data-search="设计模式 02｜七大设计原则，拿一段退款流程检验 SOLID 对照部分退款、只读查单、网关超时三个变化，练习单一职责、开闭、里氏替换、接口隔离、依赖倒置、迪米特法则与合成复用。 Java 设计模式 SOLID 重构">
+      <h4 class="post-title"><a href="./dp-02-principles.html">设计模式 02｜七大设计原则，拿一段退款流程检验 SOLID</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=SOLID">SOLID</a> / <a href="./index.html?tag=%E9%87%8D%E6%9E%84">重构</a></span>
+      </div>
+      <p class="post-summary">对照部分退款、只读查单、网关超时三个变化，练习单一职责、开闭、里氏替换、接口隔离、依赖倒置、迪米特法则与合成复用。</p>
+      <a class="read-more" href="./dp-02-principles.html" aria-label="阅读全文：设计模式 02｜七大设计原则，拿一段退款流程检验 SOLID">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|单例模式|JMM|Spring" data-search="设计模式 03｜单例模式 · 订单号规则能共享到哪里 用订单号校验拆开实例唯一、安全发布和业务线程安全，手写静态内部类与双重检查，判断枚举、Spring 单例和集群唯一的边界。 Java 设计模式 单例模式 JMM Spring">
+      <h4 class="post-title"><a href="./dp-03-singleton.html">设计模式 03｜单例模式 · 订单号规则能共享到哪里</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F">单例模式</a> / <a href="./index.html?tag=JMM">JMM</a> / <a href="./index.html?tag=Spring">Spring</a></span>
+      </div>
+      <p class="post-summary">用订单号校验拆开实例唯一、安全发布和业务线程安全，手写静态内部类与双重检查，判断枚举、Spring 单例和集群唯一的边界。</p>
+      <a class="read-more" href="./dp-03-singleton.html" aria-label="阅读全文：设计模式 03｜单例模式 · 订单号规则能共享到哪里">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|工厂方法|抽象工厂|Spring" data-search="设计模式 04｜工厂模式 · 从一个导出器到一族产品 从一份表头和正文分隔符不一致的订单文件出发，区分简单工厂、工厂方法、抽象工厂与静态工厂方法，再追到 JDK 和 Spring 的创建入口。 Java 设计模式 工厂方法 抽象工厂 Spring">
+      <h4 class="post-title"><a href="./dp-04-factory.html">设计模式 04｜工厂模式 · 从一个导出器到一族产品</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E5%B7%A5%E5%8E%82%E6%96%B9%E6%B3%95">工厂方法</a> / <a href="./index.html?tag=%E6%8A%BD%E8%B1%A1%E5%B7%A5%E5%8E%82">抽象工厂</a> / <a href="./index.html?tag=Spring">Spring</a></span>
+      </div>
+      <p class="post-summary">从一份表头和正文分隔符不一致的订单文件出发，区分简单工厂、工厂方法、抽象工厂与静态工厂方法，再追到 JDK 和 Spring 的创建入口。</p>
+      <a class="read-more" href="./dp-04-factory.html" aria-label="阅读全文：设计模式 04｜工厂模式 · 从一个导出器到一族产品">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|建造者模式|Builder|不可变对象" data-search="设计模式 05｜建造者模式 · 导出条件何时才算有效 用订单导出计划练习必填参数、默认值、跨字段校验和列表快照，比较经典 Builder、Java 链式写法与普通构造器，追踪 HttpRequest 的构建过程。 Java 设计模式 建造者模式 Builder 不可变对象">
+      <h4 class="post-title"><a href="./dp-05-builder.html">设计模式 05｜建造者模式 · 导出条件何时才算有效</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E5%BB%BA%E9%80%A0%E8%80%85%E6%A8%A1%E5%BC%8F">建造者模式</a> / <a href="./index.html?tag=Builder">Builder</a> / <a href="./index.html?tag=%E4%B8%8D%E5%8F%AF%E5%8F%98%E5%AF%B9%E8%B1%A1">不可变对象</a></span>
+      </div>
+      <p class="post-summary">用订单导出计划练习必填参数、默认值、跨字段校验和列表快照，比较经典 Builder、Java 链式写法与普通构造器，追踪 HttpRequest 的构建过程。</p>
+      <a class="read-more" href="./dp-05-builder.html" aria-label="阅读全文：设计模式 05｜建造者模式 · 导出条件何时才算有效">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|代理模式|动态代理|Spring AOP" data-search="设计模式 06｜代理模式 · 从导出权限到事务自调用 通过一次批量导出的调用计数，手写静态代理和 JDK 动态代理，追踪异常包装、Object 方法、Spring AOP 的代理选择及事务自调用边界。 Java 设计模式 代理模式 动态代理 Spring AOP">
+      <h4 class="post-title"><a href="./dp-06-proxy.html">设计模式 06｜代理模式 · 从导出权限到事务自调用</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E4%BB%A3%E7%90%86%E6%A8%A1%E5%BC%8F">代理模式</a> / <a href="./index.html?tag=%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86">动态代理</a> / <a href="./index.html?tag=Spring%20AOP">Spring AOP</a></span>
+      </div>
+      <p class="post-summary">通过一次批量导出的调用计数，手写静态代理和 JDK 动态代理，追踪异常包装、Object 方法、Spring AOP 的代理选择及事务自调用边界。</p>
+      <a class="read-more" href="./dp-06-proxy.html" aria-label="阅读全文：设计模式 06｜代理模式 · 从导出权限到事务自调用">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|策略模式|Spring" data-search="设计模式 07｜策略模式如何重构订单计价的 if-else 用一笔 100.01 元的订单核对优惠舍入、满减门槛与活动资格，手写策略表，处理 Spring 业务键冲突和并发复用，再推演优惠叠加的追问。 Java 设计模式 策略模式 Spring">
+      <h4 class="post-title"><a href="./dp-07-strategy.html">设计模式 07｜策略模式如何重构订单计价的 if-else</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F">策略模式</a> / <a href="./index.html?tag=Spring">Spring</a></span>
+      </div>
+      <p class="post-summary">用一笔 100.01 元的订单核对优惠舍入、满减门槛与活动资格，手写策略表，处理 Spring 业务键冲突和并发复用，再推演优惠叠加的追问。</p>
+      <a class="read-more" href="./dp-07-strategy.html" aria-label="阅读全文：设计模式 07｜策略模式如何重构订单计价的 if-else">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|模板方法模式|Spring|AQS" data-search="设计模式 08｜模板方法模式如何守住一批数据的导入顺序 从两种库存文件里提取算法骨架，区分必选步骤、可选钩子和回调。用坏行实验检查失败边界，再对照 AQS、Spring refresh 与 JdbcTemplate。 Java 设计模式 模板方法模式 Spring AQS">
+      <h4 class="post-title"><a href="./dp-08-template.html">设计模式 08｜模板方法模式如何守住一批数据的导入顺序</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E6%A8%A1%E6%9D%BF%E6%96%B9%E6%B3%95%E6%A8%A1%E5%BC%8F">模板方法模式</a> / <a href="./index.html?tag=Spring">Spring</a> / <a href="./index.html?tag=AQS">AQS</a></span>
+      </div>
+      <p class="post-summary">从两种库存文件里提取算法骨架，区分必选步骤、可选钩子和回调。用坏行实验检查失败边界，再对照 AQS、Spring refresh 与 JdbcTemplate。</p>
+      <a class="read-more" href="./dp-08-template.html" aria-label="阅读全文：设计模式 08｜模板方法模式如何守住一批数据的导入顺序">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|责任链模式|Spring MVC|Netty" data-search="设计模式 09｜责任链模式中的校验顺序、短路与异常 用一笔同时缺货且被风控拒绝的订单推演处理顺序。手写可复用的校验链，对比 Servlet Filter、Spring MVC 和 Netty 的传递与返回路径。 Java 设计模式 责任链模式 Spring MVC Netty">
+      <h4 class="post-title"><a href="./dp-09-chain.html">设计模式 09｜责任链模式中的校验顺序、短路与异常</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E8%B4%A3%E4%BB%BB%E9%93%BE%E6%A8%A1%E5%BC%8F">责任链模式</a> / <a href="./index.html?tag=Spring%20MVC">Spring MVC</a> / <a href="./index.html?tag=Netty">Netty</a></span>
+      </div>
+      <p class="post-summary">用一笔同时缺货且被风控拒绝的订单推演处理顺序。手写可复用的校验链，对比 Servlet Filter、Spring MVC 和 Netty 的传递与返回路径。</p>
+      <a class="read-more" href="./dp-09-chain.html" aria-label="阅读全文：设计模式 09｜责任链模式中的校验顺序、短路与异常">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|观察者模式|Spring|事务" data-search="设计模式 10｜观察者模式与 Spring 事件，支付成功后谁来通知？ 用一次积分已入账、通知失败、报表没更新的实验，拆开事件分发、异步、事务与可靠投递。沿 Spring 6.2 的监听器追到提交后的故障窗口。 Java 设计模式 观察者模式 Spring 事务">
+      <h4 class="post-title"><a href="./dp-10-observer.html">设计模式 10｜观察者模式与 Spring 事件，支付成功后谁来通知？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E8%A7%82%E5%AF%9F%E8%80%85%E6%A8%A1%E5%BC%8F">观察者模式</a> / <a href="./index.html?tag=Spring">Spring</a> / <a href="./index.html?tag=%E4%BA%8B%E5%8A%A1">事务</a></span>
+      </div>
+      <p class="post-summary">用一次积分已入账、通知失败、报表没更新的实验，拆开事件分发、异步、事务与可靠投递。沿 Spring 6.2 的监听器追到提交后的故障窗口。</p>
+      <a class="read-more" href="./dp-10-observer.html" aria-label="阅读全文：设计模式 10｜观察者模式与 Spring 事件，支付成功后谁来通知？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|装饰器模式|Java IO" data-search="设计模式 11｜装饰器模式，读了 1 个字节为什么统计到 4 个？ 在 BufferedInputStream 两侧各放一个计数器，用 JDK 17 复现预读、短读和 EOF。沿 FilterInputStream 的三个 read 入口，辨别装饰器、代理与适配器。 Java 设计模式 装饰器模式 Java IO">
+      <h4 class="post-title"><a href="./dp-11-decorator.html">设计模式 11｜装饰器模式，读了 1 个字节为什么统计到 4 个？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E8%A3%85%E9%A5%B0%E5%99%A8%E6%A8%A1%E5%BC%8F">装饰器模式</a> / <a href="./index.html?tag=Java%20IO">Java IO</a></span>
+      </div>
+      <p class="post-summary">在 BufferedInputStream 两侧各放一个计数器，用 JDK 17 复现预读、短读和 EOF。沿 FilterInputStream 的三个 read 入口，辨别装饰器、代理与适配器。</p>
+      <a class="read-more" href="./dp-11-decorator.html" aria-label="阅读全文：设计模式 11｜装饰器模式，读了 1 个字节为什么统计到 4 个？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|适配器模式|Spring MVC" data-search="设计模式 12｜适配器模式，快递查询超时能返回查无此单吗？ 从快递接口的参数、业务码和超时语义出发，手写一个可替换的对象适配器，再追踪 Spring MVC 的 HandlerMapping 与 HandlerAdapter 各做了什么。 Java 设计模式 适配器模式 Spring MVC">
+      <h4 class="post-title"><a href="./dp-12-adapter.html">设计模式 12｜适配器模式，快递查询超时能返回查无此单吗？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F">适配器模式</a> / <a href="./index.html?tag=Spring%20MVC">Spring MVC</a></span>
+      </div>
+      <p class="post-summary">从快递接口的参数、业务码和超时语义出发，手写一个可替换的对象适配器，再追踪 Spring MVC 的 HandlerMapping 与 HandlerAdapter 各做了什么。</p>
+      <a class="read-more" href="./dp-12-adapter.html" aria-label="阅读全文：设计模式 12｜适配器模式，快递查询超时能返回查无此单吗？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|状态模式|乐观锁|幂等" data-search="设计模式 13｜状态模式｜付款和取消同时到达，订单听谁的？ 用一张迁移表和一个能复现旧快照冲突的 Java 实验，区分状态对象、状态机、乐观锁和业务幂等。推演取消后收到真实扣款的补偿路径。 Java 设计模式 状态模式 乐观锁 幂等">
+      <h4 class="post-title"><a href="./dp-13-state.html">设计模式 13｜状态模式｜付款和取消同时到达，订单听谁的？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E7%8A%B6%E6%80%81%E6%A8%A1%E5%BC%8F">状态模式</a> / <a href="./index.html?tag=%E4%B9%90%E8%A7%82%E9%94%81">乐观锁</a> / <a href="./index.html?tag=%E5%B9%82%E7%AD%89">幂等</a></span>
+      </div>
+      <p class="post-summary">用一张迁移表和一个能复现旧快照冲突的 Java 实验，区分状态对象、状态机、乐观锁和业务幂等。推演取消后收到真实扣款的补偿路径。</p>
+      <a class="read-more" href="./dp-13-state.html" aria-label="阅读全文：设计模式 13｜状态模式｜付款和取消同时到达，订单听谁的？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|原型模式|组合模式|命令模式" data-search="设计模式 14｜从活动编辑器串起原型、组合、命令等 11 种模式 用复制活动、编辑规则树、撤销与发布串起一个创建型、四个结构型和六个行为型模式。辨别浅拷贝、享元缓存、fail-fast 与撤销边界。 Java 设计模式 原型模式 组合模式 命令模式">
+      <h4 class="post-title"><a href="./dp-14-more.html">设计模式 14｜从活动编辑器串起原型、组合、命令等 11 种模式</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E5%8E%9F%E5%9E%8B%E6%A8%A1%E5%BC%8F">原型模式</a> / <a href="./index.html?tag=%E7%BB%84%E5%90%88%E6%A8%A1%E5%BC%8F">组合模式</a> / <a href="./index.html?tag=%E5%91%BD%E4%BB%A4%E6%A8%A1%E5%BC%8F">命令模式</a></span>
+      </div>
+      <p class="post-summary">用复制活动、编辑规则树、撤销与发布串起一个创建型、四个结构型和六个行为型模式。辨别浅拷贝、享元缓存、fail-fast 与撤销边界。</p>
+      <a class="read-more" href="./dp-14-more.html" aria-label="阅读全文：设计模式 14｜从活动编辑器串起原型、组合、命令等 11 种模式">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|模式对比|设计取舍" data-search="设计模式 15｜13 组易混模式对比｜从调用意图判断选型 比较三种工厂、策略与状态、代理与装饰器、适配器与桥接、观察者与发布订阅。用同一个导出需求的变化练习回答面试追问。 Java 设计模式 模式对比 设计取舍">
+      <h4 class="post-title"><a href="./dp-15-compare.html">设计模式 15｜13 组易混模式对比｜从调用意图判断选型</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E6%A8%A1%E5%BC%8F%E5%AF%B9%E6%AF%94">模式对比</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E5%8F%96%E8%88%8D">设计取舍</a></span>
+      </div>
+      <p class="post-summary">比较三种工厂、策略与状态、代理与装饰器、适配器与桥接、观察者与发布订阅。用同一个导出需求的变化练习回答面试追问。</p>
+      <a class="read-more" href="./dp-15-compare.html" aria-label="阅读全文：设计模式 15｜13 组易混模式对比｜从调用意图判断选型">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|JDK 源码|集合|Comparator" data-search="设计模式 16｜JDK 源码，同一个 Comparator 为什么在 TreeSet 里少了一单？ 沿 OpenJDK 17 的排序、插入和遍历路径，辨认策略、迭代器与模板方法。再用 IO、HTTP 请求、Runtime 和动态代理检查识别模式时容易跳过的条件。 Java 设计模式 JDK 源码 集合 Comparator">
+      <h4 class="post-title"><a href="./dp-16-jdk.html">设计模式 16｜JDK 源码，同一个 Comparator 为什么在 TreeSet 里少了一单？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=JDK%20%E6%BA%90%E7%A0%81">JDK 源码</a> / <a href="./index.html?tag=%E9%9B%86%E5%90%88">集合</a> / <a href="./index.html?tag=Comparator">Comparator</a></span>
+      </div>
+      <p class="post-summary">沿 OpenJDK 17 的排序、插入和遍历路径，辨认策略、迭代器与模板方法。再用 IO、HTTP 请求、Runtime 和动态代理检查识别模式时容易跳过的条件。</p>
+      <a class="read-more" href="./dp-16-jdk.html" aria-label="阅读全文：设计模式 16｜JDK 源码，同一个 Comparator 为什么在 TreeSet 里少了一单？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|Spring|Spring AOP|事务" data-search="设计模式 17｜Spring 源码，一次确认收货经过哪些代理和监听器？ 以 Spring Framework 6.2.0 为例，把容器启动、MVC 适配、AOP 拦截链、事务提交和事件通知串起来。用同类调用与监听器异常推演实际结果。 Java 设计模式 Spring Spring AOP 事务">
+      <h4 class="post-title"><a href="./dp-17-spring.html">设计模式 17｜Spring 源码，一次确认收货经过哪些代理和监听器？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=Spring">Spring</a> / <a href="./index.html?tag=Spring%20AOP">Spring AOP</a> / <a href="./index.html?tag=%E4%BA%8B%E5%8A%A1">事务</a></span>
+      </div>
+      <p class="post-summary">以 Spring Framework 6.2.0 为例，把容器启动、MVC 适配、AOP 拦截链、事务提交和事件通知串起来。用同类调用与监听器异常推演实际结果。</p>
+      <a class="read-more" href="./dp-17-spring.html" aria-label="阅读全文：设计模式 17｜Spring 源码，一次确认收货经过哪些代理和监听器？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|MyBatis|动态代理|缓存" data-search="设计模式 18｜MyBatis 源码，调用两次 Mapper 为什么只见一次 SQL？ 沿 MyBatis 3.5.19 的一次 selectOne 追踪 Mapper 代理、执行器组装、两级缓存、插件顺序与参数绑定。用断点区分命中的是哪一层缓存，以及哪些调用不会经过插件。 Java 设计模式 MyBatis 动态代理 缓存">
+      <h4 class="post-title"><a href="./dp-18-mybatis.html">设计模式 18｜MyBatis 源码，调用两次 Mapper 为什么只见一次 SQL？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=MyBatis">MyBatis</a> / <a href="./index.html?tag=%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86">动态代理</a> / <a href="./index.html?tag=%E7%BC%93%E5%AD%98">缓存</a></span>
+      </div>
+      <p class="post-summary">沿 MyBatis 3.5.19 的一次 selectOne 追踪 Mapper 代理、执行器组装、两级缓存、插件顺序与参数绑定。用断点区分命中的是哪一层缓存，以及哪些调用不会经过插件。</p>
+      <a class="read-more" href="./dp-18-mybatis.html" aria-label="阅读全文：设计模式 18｜MyBatis 源码，调用两次 Mapper 为什么只见一次 SQL？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|业务设计|支付|系统设计" data-search="设计模式 19｜业务场景设计｜从多渠道支付推演 14 道选型题 从一笔结果未知的支付开始，拆分路由、适配、校验和事件通知。再把同一套判断方法用到导入、审批、优惠、风控等常见面试场景。 Java 设计模式 业务设计 支付 系统设计">
+      <h4 class="post-title"><a href="./dp-19-scenarios.html">设计模式 19｜业务场景设计｜从多渠道支付推演 14 道选型题</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E4%B8%9A%E5%8A%A1%E8%AE%BE%E8%AE%A1">业务设计</a> / <a href="./index.html?tag=%E6%94%AF%E4%BB%98">支付</a> / <a href="./index.html?tag=%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1">系统设计</a></span>
+      </div>
+      <p class="post-summary">从一笔结果未知的支付开始，拆分路由、适配、校验和事件通知。再把同一套判断方法用到导入、审批、优惠、风控等常见面试场景。</p>
+      <a class="read-more" href="./dp-19-scenarios.html" aria-label="阅读全文：设计模式 19｜业务场景设计｜从多渠道支付推演 14 道选型题">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|重构|项目实践" data-search="设计模式 20｜怎样把一次重构讲成有证据的项目经历 以订单优惠重构为例，练习 30 秒概述和两分钟展开。对照导入、校验和支付事件，准备真实改动、回归证据、失败路径与反问。 Java 设计模式 重构 项目实践">
+      <h4 class="post-title"><a href="./dp-20-project.html">设计模式 20｜怎样把一次重构讲成有证据的项目经历</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=%E9%87%8D%E6%9E%84">重构</a> / <a href="./index.html?tag=%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5">项目实践</a></span>
+      </div>
+      <p class="post-summary">以订单优惠重构为例，练习 30 秒概述和两分钟展开。对照导入、校验和支付事件，准备真实改动、回归证据、失败路径与反问。</p>
+      <a class="read-more" href="./dp-20-project.html" aria-label="阅读全文：设计模式 20｜怎样把一次重构讲成有证据的项目经历">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|设计模式|JMM|Spring|场景设计" data-search="设计模式 21｜四轮连续追问与一场白板演练 把单例追到 JMM，把代理追到 Spring 事务，把策略追到优惠叠加，把观察者追到可靠投递。附带答案的模拟面试、手写要求与复盘标准。 Java 设计模式 JMM Spring 场景设计">
+      <h4 class="post-title"><a href="./dp-21-drill.html">设计模式 21｜四轮连续追问与一场白板演练</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">设计模式</a> / <a href="./index.html?tag=JMM">JMM</a> / <a href="./index.html?tag=Spring">Spring</a> / <a href="./index.html?tag=%E5%9C%BA%E6%99%AF%E8%AE%BE%E8%AE%A1">场景设计</a></span>
+      </div>
+      <p class="post-summary">把单例追到 JMM，把代理追到 Spring 事务，把策略追到优惠叠加，把观察者追到可靠投递。附带答案的模拟面试、手写要求与复盘标准。</p>
+      <a class="read-more" href="./dp-21-drill.html" aria-label="阅读全文：设计模式 21｜四轮连续追问与一场白板演练">阅读全文 →</a>
+    </li></ol>
+</section>
+<section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">29</span></a></h3>
+  <ol class="interview-list"><li data-search="系统设计面试总论 系统设计题应该怎么组织答案？ 系统设计"><a href="./study-138-design.html" class="interview-link"><span>系统设计面试总论</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="设计模式 单例模式有哪几种写法，DCL 为什么要加 volatile？ 设计模式"><a href="./study-139-patterns.html" class="interview-link"><span>设计模式</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="RESTful API 设计 RESTful 的核心约束是什么？ 系统设计 RESTful API"><a href="./study-140-rest.html" class="interview-link"><span>RESTful API 设计</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="软件工程 软件生命周期与敏捷迭代的取舍？ 软件工程"><a href="./study-141-engineering.html" class="interview-link"><span>软件工程</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="命名规范 好的命名标准是什么？ 软件工程"><a href="./study-142-engineering.html" class="interview-link"><span>命名规范</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="重构 什么是重构，为什么它不改变外部行为？ 软件工程"><a href="./study-143-engineering.html" class="interview-link"><span>重构</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="单元测试 单元测试的 FIRST 原则是什么？ 软件工程"><a href="./study-144-engineering.html" class="interview-link"><span>单元测试</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="认证与授权基础 认证和授权的区别？ 安全 认证与授权"><a href="./study-157-security.html" class="interview-link"><span>认证与授权基础</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="JWT 入门 JWT 的结构是什么？ 安全 JWT"><a href="./study-158-jwt.html" class="interview-link"><span>JWT 入门</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="JWT 的优缺点 JWT 有哪些优点？ 安全 JWT"><a href="./study-159-jwt.html" class="interview-link"><span>JWT 的优缺点</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="SSO 单点登录 什么是单点登录，解决什么问题？ 安全 认证与授权"><a href="./study-160-access.html" class="interview-link"><span>SSO 单点登录</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="权限系统设计 权限系统的表结构怎么设计？ 安全 认证与授权"><a href="./study-161-access.html" class="interview-link"><span>权限系统设计</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="加密算法 对称加密和非对称加密的区别？ 安全"><a href="./study-162-security.html" class="interview-link"><span>加密算法</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="数据脱敏 数据脱敏的常见规则有哪些？ 安全"><a href="./study-163-security.html" class="interview-link"><span>数据脱敏</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="数据校验 为什么后端必须做数据校验？ 安全"><a href="./study-164-security.html" class="interview-link"><span>数据校验</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="敏感词过滤 敏感词过滤为什么用 DFA 前缀树？ 安全"><a href="./study-165-security.html" class="interview-link"><span>敏感词过滤</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="为什么是重置密码而不是找回密码 为什么几乎所有系统都只提供&quot;重置密码&quot;而没有&quot;找回密码&quot;？ 安全"><a href="./study-166-security.html" class="interview-link"><span>为什么是重置密码而不是找回密码</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="定时任务 @Scheduled 的 cron、fixedRate、fixedDelay 有什么区别？ 系统设计"><a href="./study-167-design.html" class="interview-link"><span>定时任务</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="状态机与工作流 什么是状态机，为什么订单/审批要用它？ 系统设计"><a href="./study-168-design.html" class="interview-link"><span>状态机与工作流</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Web 实时消息推送 实时推送有哪些技术方案？ 系统设计"><a href="./study-169-design.html" class="interview-link"><span>Web 实时消息推送</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="分布式系统基础 什么是分布式系统？它和集群、微服务有什么区别？ 分布式"><a href="./study-170-distributed.html" class="interview-link"><span>分布式系统基础</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="分布式协议与算法 CAP 中 C、A、P 的严格定义是什么？ 分布式"><a href="./study-171-distributed.html" class="interview-link"><span>分布式协议与算法</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="RPC 与流量入口 RPC 的原理包含哪几个核心部分？完整调用链是怎样的？ 分布式 RPC"><a href="./study-172-rpc.html" class="interview-link"><span>RPC 与流量入口</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="分布式协调与配置 ZooKeeper 的数据模型和四种 znode 类型是什么？ 分布式"><a href="./study-173-distributed.html" class="interview-link"><span>分布式协调与配置</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="分布式 ID、锁与事务 分布式 ID 需要满足哪些要求？不同方案的唯一性来源有什么区别？ 分布式"><a href="./study-174-distributed.html" class="interview-link"><span>分布式 ID、锁与事务</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="高性能 读写分离解决什么问题？有哪两种实现方式？ 分布式 高性能"><a href="./study-175-performance.html" class="interview-link"><span>高性能</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="高可用 可用性用什么衡量？哪些情况会导致系统不可用？ 分布式 高可用"><a href="./study-176-availability.html" class="interview-link"><span>高可用</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="7. Redis 锁过期后，旧持锁者还能写吗？ 线程 A 拿到 Redis 锁后暂停超过 TTL；线程 B 获得新锁并完成写入；A 恢复后继续写。如何保证资源不被旧持锁者覆盖？ 面试自测 分布式锁"><a href="./study-236-redis-lock.html" class="interview-link"><span>7. Redis 锁过期后，旧持锁者还能写吗？</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="8. 超时重试为什么会放大故障？ 客户端调用网关、网关调用订单、订单调用库存；前三层都对各自的下游调用设置 2 次重试。库存服务变慢时，最坏会产生多少次库存调用，如何约束？ 面试自测 高可用"><a href="./study-237-retry.html" class="interview-link"><span>8. 超时重试为什么会放大故障？</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-architecture">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

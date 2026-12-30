@@ -7,12 +7,12 @@
   <!-- 按页面层级定位同一只柴犬，支持 SVG 的浏览器可直接缩放矢量图标。 -->
   <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <meta name="description" content="开发框架 · Spring Boot，4 篇面试文章。">
+  <meta name="description" content="开发框架 · Spring Boot，2 篇文章，4 篇面试文章。">
   <link rel="canonical" href="https://fanyongqing7.github.io/blog/category-spring-boot.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hello fanyq">
   <meta property="og:title" content="Spring Boot · Hello fanyq">
-  <meta property="og:description" content="开发框架 · Spring Boot，4 篇面试文章。">
+  <meta property="og:description" content="开发框架 · Spring Boot，2 篇文章，4 篇面试文章。">
   <meta property="og:url" content="https://fanyongqing7.github.io/blog/category-spring-boot.html">
   <meta name="theme-color" content="#163f76">
   <!-- 在样式表生效前恢复上次的选择，避免夜间阅读时翻页先闪出白底。 -->
@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,19 +77,57 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>Spring Boot</h1><p><a href="./category-frameworks.html">开发框架</a> · 4 篇面试文章</p></div>
+    <div class="cover-text"><a href="../index.html#group-frameworks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>开发框架</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="开发框架分类"><a href="./category-frameworks.html">全部<span>1 篇 · 面试 13</span></a><a href="./category-spring.html">Spring<span>面试 7</span></a><a href="./category-spring-boot.html" aria-current="page">Spring Boot<span>面试 4</span></a><a href="./category-mybatis.html">MyBatis<span>面试 1</span></a><a href="./category-netty.html">Netty<span>1 篇 · 面试 1</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-spring-boot">Spring Boot<span>4 篇</span></a></div>
-</nav>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-frameworks">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+<aside class="category-rail" data-category="frameworks">
+  <a class="category-emblem" href="./category-frameworks.html" aria-label="开发框架全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="开发框架专题"><a href="./category-frameworks.html">全部</a><a href="./category-spring.html">Spring</a><a href="./category-spring-boot.html" aria-current="page">Spring Boot</a><a href="./category-mybatis.html">MyBatis</a><a href="./category-netty.html">Netty</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>Spring Boot</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="category-posts">
+  <h3><svg aria-hidden="true"><use href="#i-read"/></svg>文章<span class="category-count">2</span></h3>
+  <ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="Java|Spring Boot|自动配置|Starter|条件装配" data-search="Spring Boot 10｜自动配置如何找到候选，又为何让出一个 Bean？ 给订单服务增加一个名字完全不同的 ObjectMapper，默认实例为什么消失了？沿 imports 清单、延迟导入、条件报告还原注册过程，再用同一套方法设计和排查自定义 Starter。 Java Spring Boot 自动配置 Starter 条件装配">
+      <h4 class="post-title"><a href="./spring-10-autoconfiguration.html">Spring Boot 10｜自动配置如何找到候选，又为何让出一个 Bean？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=Spring%20Boot">Spring Boot</a> / <a href="./index.html?tag=%E8%87%AA%E5%8A%A8%E9%85%8D%E7%BD%AE">自动配置</a> / <a href="./index.html?tag=Starter">Starter</a> / <a href="./index.html?tag=%E6%9D%A1%E4%BB%B6%E8%A3%85%E9%85%8D">条件装配</a></span>
+      </div>
+      <p class="post-summary">给订单服务增加一个名字完全不同的 ObjectMapper，默认实例为什么消失了？沿 imports 清单、延迟导入、条件报告还原注册过程，再用同一套方法设计和排查自定义 Starter。</p>
+      <a class="read-more" href="./spring-10-autoconfiguration.html" aria-label="阅读全文：Spring Boot 10｜自动配置如何找到候选，又为何让出一个 Bean？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|Spring Boot|启动流程|Tomcat|生命周期" data-search="Spring Boot 11｜从 run 到 Ready，为什么端口通了订单还不能接？ 沿 SpringApplication.run 和 refresh 追踪环境、容器、内嵌 Tomcat 与 Runner。用启动事件还原一次预热失败，区分端口监听、进程存活和业务就绪，最后定位启动慢与停机丢请求。 Java Spring Boot 启动流程 Tomcat 生命周期">
+      <h4 class="post-title"><a href="./spring-11-startup.html">Spring Boot 11｜从 run 到 Ready，为什么端口通了订单还不能接？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=Spring%20Boot">Spring Boot</a> / <a href="./index.html?tag=%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B">启动流程</a> / <a href="./index.html?tag=Tomcat">Tomcat</a> / <a href="./index.html?tag=%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F">生命周期</a></span>
+      </div>
+      <p class="post-summary">沿 SpringApplication.run 和 refresh 追踪环境、容器、内嵌 Tomcat 与 Runner。用启动事件还原一次预热失败，区分端口监听、进程存活和业务就绪，最后定位启动慢与停机丢请求。</p>
+      <a class="read-more" href="./spring-11-startup.html" aria-label="阅读全文：Spring Boot 11｜从 run 到 Ready，为什么端口通了订单还不能接？">阅读全文 →</a>
+    </li></ol>
+</section>
+<section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topic-spring-boot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">4</span></a></h3>
+  <ol class="interview-list"><li data-search="Spring Boot 知识 Spring Boot 和 Spring 的关系是什么？ Java Spring"><a href="./study-146-spring.html" class="interview-link"><span>Spring Boot 知识</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Spring Boot 自动装配原理 自动配置类的清单是怎么被加载的？ Java Spring"><a href="./study-151-spring.html" class="interview-link"><span>Spring Boot 自动装配原理</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Spring Boot 可执行 Jar Spring Boot 可执行 Jar 的内部结构是怎样的？ Java Spring"><a href="./study-153-spring.html" class="interview-link"><span>Spring Boot 可执行 Jar</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Spring Boot 源码 SpringApplication.run 的主流程是什么？ Java Spring"><a href="./study-154-spring.html" class="interview-link"><span>Spring Boot 源码</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-frameworks">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

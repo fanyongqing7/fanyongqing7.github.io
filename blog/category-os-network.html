@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,19 +77,81 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>计算机基础</h1><p>51 篇面试文章</p></div>
+    <div class="cover-text"><a href="../index.html#group-os-network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>计算机基础</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="计算机基础分类"><a href="./category-os-network.html" aria-current="page">全部<span>面试 51</span></a><a href="./category-algorithms.html">数据结构与算法<span>面试 22</span></a><a href="./category-network.html">计算机网络<span>面试 16</span></a><a href="./category-os.html">操作系统<span>面试 10</span></a><a href="./category-linux.html">Linux<span>面试 3</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-algorithms">数据结构与算法<span>22 篇</span></a><a href="./category-interview.html#topic-network">计算机网络<span>16 篇</span></a><a href="./category-interview.html#topic-os">操作系统<span>10 篇</span></a><a href="./category-interview.html#topic-linux">Linux<span>3 篇</span></a></div>
-</nav>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-os-network">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+<aside class="category-rail" data-category="os-network">
+  <a class="category-emblem" href="./category-os-network.html" aria-label="计算机基础全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="计算机基础专题"><a href="./category-os-network.html" aria-current="page">全部</a><a href="./category-algorithms.html">数据结构与算法</a><a href="./category-network.html">计算机网络</a><a href="./category-os.html">操作系统</a><a href="./category-linux.html">Linux</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>全部专题</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">51</span></a></h3>
+  <ol class="interview-list"><li data-search="操作系统基础与功能 什么是操作系统？内核和 CPU 有什么区别？ 操作系统"><a href="./study-043-os.html" class="interview-link"><span>操作系统基础与功能</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="用户态、内核态、中断异常与系统调用 什么是用户态和内核态？为什么不能只有一个内核态？ 操作系统"><a href="./study-044-os.html" class="interview-link"><span>用户态、内核态、中断异常与系统调用</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="进程与线程 进程和线程的区别是什么？ 操作系统"><a href="./study-045-os.html" class="interview-link"><span>进程与线程</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="CPU 调度与系统负载 为什么需要 CPU 调度？任务会以哪些方式离开 CPU？ 操作系统"><a href="./study-046-os.html" class="interview-link"><span>CPU 调度与系统负载</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="进程间通信（IPC） IPC 到底在解决什么问题？ 操作系统"><a href="./study-047-os.html" class="interview-link"><span>进程间通信（IPC）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="死锁 什么是死锁？它和&quot;等得久&quot;有什么本质区别？ 操作系统"><a href="./study-048-os.html" class="interview-link"><span>死锁</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="内存管理 VSZ、RSS 和 PSS 分别是什么？ 操作系统"><a href="./study-049-os.html" class="interview-link"><span>内存管理</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="虚拟内存 没有虚拟内存会怎样？虚拟内存提供了哪些能力？ 操作系统"><a href="./study-050-os.html" class="interview-link"><span>虚拟内存</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="文件系统 文件系统主要负责哪几件事？ 操作系统"><a href="./study-051-os.html" class="interview-link"><span>文件系统</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Linux 基础 Linux 的&quot;一切皆文件&quot;和目录树分别指什么？ 操作系统 Linux"><a href="./study-052-linux.html" class="interview-link"><span>Linux 基础</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="I/O 多路复用 什么是 I/O 多路复用？它解决了什么问题？ 操作系统 IO"><a href="./study-053-os-io.html" class="interview-link"><span>I/O 多路复用</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="零拷贝 传统 read + write 发一个文件，底层到底拷了几次？ 操作系统 IO"><a href="./study-054-os-io.html" class="interview-link"><span>零拷贝</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="锁与同步 临界区在保护什么？评价一个锁应该看哪几个角度？ 操作系统 并发"><a href="./study-055-synchronization.html" class="interview-link"><span>锁与同步</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="网络分层与协议全景 OSI 七层模型和 TCP/IP 四层模型怎么对应？ 计算机网络"><a href="./study-056-network.html" class="interview-link"><span>网络分层与协议全景</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="应用层协议与端口 HTTP 各版本的底层传输依赖是什么？ 计算机网络"><a href="./study-057-network.html" class="interview-link"><span>应用层协议与端口</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="HTTP 报文与状态码 HTTP 协议的通信过程是什么样的？ 计算机网络 HTTP"><a href="./study-058-http.html" class="interview-link"><span>HTTP 报文与状态码</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="HTTPS 与 TLS HTTP 和 HTTPS 有什么区别？ 计算机网络 HTTP"><a href="./study-059-http.html" class="interview-link"><span>HTTPS 与 TLS</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="HTTP 版本演进与队头阻塞 HTTP/1.0 和 HTTP/1.1 有哪些主要区别？ 计算机网络 HTTP"><a href="./study-060-http.html" class="interview-link"><span>HTTP 版本演进与队头阻塞</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="HTTP 与 RPC HTTP 和 RPC 到底是什么关系？ 计算机网络 HTTP"><a href="./study-061-http.html" class="interview-link"><span>HTTP 与 RPC</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="DNS DNS 服务器有哪几类？ 计算机网络 DNS"><a href="./study-062-dns.html" class="interview-link"><span>DNS</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="TCP 三次握手与四次挥手 TCP 三次握手做了什么？为什么不能是两次？ 计算机网络 TCP"><a href="./study-063-tcp.html" class="interview-link"><span>TCP 三次握手与四次挥手</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="TIME_WAIT 与 CLOSE_WAIT 为什么主动关闭方要等 2MSL？ 计算机网络 TCP"><a href="./study-064-tcp.html" class="interview-link"><span>TIME_WAIT 与 CLOSE_WAIT</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="TCP 可靠传输 TCP 通过哪些机制保证传输可靠性？ 计算机网络 TCP"><a href="./study-065-tcp.html" class="interview-link"><span>TCP 可靠传输</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="TCP/UDP、端口与连接数 TCP 和 UDP 的区别有哪些？什么时候选哪个？ 计算机网络 TCP"><a href="./study-066-tcp.html" class="interview-link"><span>TCP/UDP、端口与连接数</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="TCP Keepalive 与 HTTP Keep-Alive HTTP 的 Keep-Alive 解决什么问题？各版本默认行为是什么？ 计算机网络 TCP"><a href="./study-067-tcp.html" class="interview-link"><span>TCP Keepalive 与 HTTP Keep-Alive</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="网络排障：Ping、ARP 与 NAT 能 Ping 通，TCP 就一定连得上吗？ 计算机网络"><a href="./study-068-network.html" class="interview-link"><span>网络排障：Ping、ARP 与 NAT</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="网络安全与攻击手段 什么是 IP 欺骗？怎么缓解？ 计算机网络"><a href="./study-069-network.html" class="interview-link"><span>网络安全与攻击手段</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="访问网页的完整流程 浏览器输入 URL 后，先做哪几件事？ 计算机网络"><a href="./study-070-network.html" class="interview-link"><span>访问网页的完整流程</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="网络综合问答（HTTP 细节与串联考点） URI 和 URL 有什么区别？ 计算机网络"><a href="./study-071-network.html" class="interview-link"><span>网络综合问答（HTTP 细节与串联考点）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="线性结构：数组、链表、栈、队列 数组和链表的访问、插入删除复杂度差异是怎么来的？ 数据结构"><a href="./study-072-structures.html" class="interview-link"><span>线性结构：数组、链表、栈、队列</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="树与二叉树 树的高度、深度、层数分别怎么定义？ 数据结构"><a href="./study-073-structures.html" class="interview-link"><span>树与二叉树</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="红黑树 红黑树的五条性质是什么？ 数据结构"><a href="./study-074-structures.html" class="interview-link"><span>红黑树</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="堆与优先队列 堆一定是完全二叉树吗？ 数据结构"><a href="./study-075-structures.html" class="interview-link"><span>堆与优先队列</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="图 图的基本概念有哪些需要说清？ 数据结构"><a href="./study-076-structures.html" class="interview-link"><span>图</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="布隆过滤器 布隆过滤器的判定结论为什么是「说不在一定不在，说在小概率误判」？ 数据结构"><a href="./study-077-structures.html" class="interview-link"><span>布隆过滤器</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="LRU 缓存 LRU 为什么必须用哈希表 + 双向链表组合？ 数据结构"><a href="./study-078-structures.html" class="interview-link"><span>LRU 缓存</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="跳表 跳表的结构和查找过程是怎样的？ 数据结构"><a href="./study-079-structures.html" class="interview-link"><span>跳表</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="哈希表 哈希表可以拆成哪三层来看？ 数据结构"><a href="./study-080-structures.html" class="interview-link"><span>哈希表</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Trie（前缀树） Trie 的节点结构和 isWord 标记有什么用？ 数据结构"><a href="./study-081-structures.html" class="interview-link"><span>Trie（前缀树）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="并查集 并查集解决什么问题？和 BFS/DFS 有什么区别？ 数据结构"><a href="./study-082-structures.html" class="interview-link"><span>并查集</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="十大经典排序算法 排序的「稳定性」是什么意思？哪些常见排序稳定？ 算法 排序"><a href="./study-083-sorting.html" class="interview-link"><span>十大经典排序算法</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="二分查找 什么时候应该想到二分？ 算法 二分查找"><a href="./study-084-search.html" class="interview-link"><span>二分查找</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="动态规划 什么时候该考虑动态规划？ 算法 动态规划"><a href="./study-085-dp.html" class="interview-link"><span>动态规划</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Top K 问题 拿到一道 Top K 题，先看哪三个条件？ 算法"><a href="./study-086-algorithms.html" class="interview-link"><span>Top K 问题</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="双指针与滑动窗口 双指针和滑动窗口到底有什么区别？ 算法"><a href="./study-087-algorithms.html" class="interview-link"><span>双指针与滑动窗口</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="回溯算法 回溯题怎么想？写代码前要回答哪四个问题？ 算法"><a href="./study-088-algorithms.html" class="interview-link"><span>回溯算法</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="DFS 与 BFS 怎么选 DFS 还是 BFS？ 算法"><a href="./study-089-algorithms.html" class="interview-link"><span>DFS 与 BFS</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="复杂度分析 面试里怎么讲复杂度才算讲清楚？ 算法"><a href="./study-090-algorithms.html" class="interview-link"><span>复杂度分析</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="贪心算法 怎么判断一道题能不能用贪心？ 算法"><a href="./study-091-algorithms.html" class="interview-link"><span>贪心算法</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="链表算法题 虚拟头节点（dummy）解决什么问题？ 算法 链表"><a href="./study-092-linked-list.html" class="interview-link"><span>链表算法题</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="字符串算法题 KMP 算法的核心思想和复杂度是什么？ 算法 字符串"><a href="./study-093-strings.html" class="interview-link"><span>字符串算法题</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-os-network">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

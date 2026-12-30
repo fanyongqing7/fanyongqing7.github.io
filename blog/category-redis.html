@@ -7,12 +7,12 @@
   <!-- 按页面层级定位同一只柴犬，支持 SVG 的浏览器可直接缩放矢量图标。 -->
   <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <meta name="description" content="数据库与中间件 · Redis，3 篇文章 · 面试 16。">
+  <meta name="description" content="数据库与中间件 · Redis，3 篇文章，16 篇面试文章。">
   <link rel="canonical" href="https://fanyongqing7.github.io/blog/category-redis.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hello fanyq">
   <meta property="og:title" content="Redis · Hello fanyq">
-  <meta property="og:description" content="数据库与中间件 · Redis，3 篇文章 · 面试 16。">
+  <meta property="og:description" content="数据库与中间件 · Redis，3 篇文章，16 篇面试文章。">
   <meta property="og:url" content="https://fanyongqing7.github.io/blog/category-redis.html">
   <meta name="theme-color" content="#163f76">
   <!-- 在样式表生效前恢复上次的选择，避免夜间阅读时翻页先闪出白底。 -->
@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,48 +77,79 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>Redis</h1><p><a href="./category-database.html">数据库与中间件</a> · 3 篇文章 · 面试 16</p></div>
+    <div class="cover-text"><a href="../index.html#group-database"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>数据库与中间件</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="数据库与中间件分类"><a href="./category-database.html">全部<span>3 篇 · 面试 47</span></a><a href="./category-mysql.html">MySQL<span>面试 23</span></a><a href="./category-redis.html" aria-current="page">Redis<span>3 篇 · 面试 16</span></a><a href="./category-mq.html">消息队列<span>面试 2</span></a><a href="./category-elasticsearch.html">Elasticsearch<span>面试 2</span></a><a href="./category-mongodb.html">MongoDB<span>面试 4</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-redis">Redis<span>16 篇</span></a></div>
-</nav><ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="Redis|MySQL|缓存一致性|Canal|技术导读" data-search="Redis缓存与数据库一致性三大解决方案解析 数据库和缓存分两步写入，即使每一步都成功，并发时也可能出现旧值覆盖新值。对照线程时序，比较分布式锁、延迟双删和基于 Canal 的异步同步。 Redis MySQL 缓存一致性 Canal 技术导读">
-      <h2 class="post-title"><a href="./redis-cache-consistency.html">Redis缓存与数据库一致性三大解决方案解析</a></h2>
+<aside class="category-rail" data-category="database">
+  <a class="category-emblem" href="./category-database.html" aria-label="数据库与中间件全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="数据库与中间件专题"><a href="./category-database.html">全部</a><a href="./category-mysql.html">MySQL</a><a href="./category-redis.html" aria-current="page">Redis</a><a href="./category-mq.html">消息队列</a><a href="./category-elasticsearch.html">Elasticsearch</a><a href="./category-mongodb.html">MongoDB</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>Redis</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="category-posts">
+  <h3><svg aria-hidden="true"><use href="#i-read"/></svg>文章<span class="category-count">3</span><a class="skip-interviews" href="#related">跳到面试专题 ↓</a></h3>
+  <ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="Redis|MySQL|缓存一致性|Canal|技术导读" data-search="Redis缓存与数据库一致性三大解决方案解析 数据库和缓存分两步写入，即使每一步都成功，并发时也可能出现旧值覆盖新值。对照线程时序，比较分布式锁、延迟双删和基于 Canal 的异步同步。 Redis MySQL 缓存一致性 Canal 技术导读">
+      <h4 class="post-title"><a href="./redis-cache-consistency.html">Redis缓存与数据库一致性三大解决方案解析</a></h4>
       <div class="post-meta">
-        <time datetime="2024-04-24"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2024-04-24</time>
-        <a href="./category-redis.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Redis</a>
+        <time datetime="2024-04-24"><svg aria-hidden="true"><use href="#i-clock"/></svg>2024-04-24</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Redis">Redis</a> / <a href="./index.html?tag=MySQL">MySQL</a> / <a href="./index.html?tag=%E7%BC%93%E5%AD%98%E4%B8%80%E8%87%B4%E6%80%A7">缓存一致性</a> / <a href="./index.html?tag=Canal">Canal</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：数据库和缓存分两步写入，即使每一步都成功，并发时也可能出现旧值覆盖新值。对照线程时序，比较分布式锁、延迟双删和基于 Canal 的异步同步。</p>
-      <a class="read-more" href="./redis-cache-consistency.html" aria-label="阅读全文：Redis缓存与数据库一致性三大解决方案解析">阅读全文 »</a>
+      <p class="post-summary">数据库和缓存分两步写入，即使每一步都成功，并发时也可能出现旧值覆盖新值。对照线程时序，比较分布式锁、延迟双删和基于 Canal 的异步同步。</p>
+      <a class="read-more" href="./redis-cache-consistency.html" aria-label="阅读全文：Redis缓存与数据库一致性三大解决方案解析">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="Redis|主从复制|数据库" data-search="redis集群之主从复制 从主从节点建立连接讲起，结合日志和一主两从的操作示例，说明 Redis 如何选择全量或增量复制，以及如何排查读写不一致、复制超时和连接中断。 Redis 主从复制 数据库">
-      <h2 class="post-title"><a href="./redis-replication.html">redis集群之主从复制</a></h2>
+      <h4 class="post-title"><a href="./redis-replication.html">redis集群之主从复制</a></h4>
       <div class="post-meta">
-        <time datetime="2021-11-11"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2021-11-11</time>
-        <a href="./category-redis.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Redis</a>
+        <time datetime="2021-11-11"><svg aria-hidden="true"><use href="#i-clock"/></svg>2021-11-11</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Redis">Redis</a> / <a href="./index.html?tag=%E4%B8%BB%E4%BB%8E%E5%A4%8D%E5%88%B6">主从复制</a> / <a href="./index.html?tag=%E6%95%B0%E6%8D%AE%E5%BA%93">数据库</a></span>
       </div>
-      <p class="post-summary">摘要：从主从节点建立连接讲起，结合日志和一主两从的操作示例，说明 Redis 如何选择全量或增量复制，以及如何排查读写不一致、复制超时和连接中断。</p>
-      <a class="read-more" href="./redis-replication.html" aria-label="阅读全文：redis集群之主从复制">阅读全文 »</a>
+      <p class="post-summary">从主从节点建立连接讲起，结合日志和一主两从的操作示例，说明 Redis 如何选择全量或增量复制，以及如何排查读写不一致、复制超时和连接中断。</p>
+      <a class="read-more" href="./redis-replication.html" aria-label="阅读全文：redis集群之主从复制">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="Redis|缓存|数据库" data-search="Redis核心技术知识点全集 从 Redis 常用数据结构和事务讲起，对比 RDB 与 AOF 持久化，区分过期清理和内存淘汰，再用缓存更新与哨兵故障转移的例子解释数据一致性和高可用问题。 Redis 缓存 数据库">
-      <h2 class="post-title"><a href="./redis-core-knowledge.html">Redis核心技术知识点全集</a></h2>
+      <h4 class="post-title"><a href="./redis-core-knowledge.html">Redis核心技术知识点全集</a></h4>
       <div class="post-meta">
-        <time datetime="2021-05-04"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2021-05-04</time>
-        <a href="./category-redis.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Redis</a>
+        <time datetime="2021-05-04"><svg aria-hidden="true"><use href="#i-clock"/></svg>2021-05-04</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Redis">Redis</a> / <a href="./index.html?tag=%E7%BC%93%E5%AD%98">缓存</a> / <a href="./index.html?tag=%E6%95%B0%E6%8D%AE%E5%BA%93">数据库</a></span>
       </div>
-      <p class="post-summary">摘要：从 Redis 常用数据结构和事务讲起，对比 RDB 与 AOF 持久化，区分过期清理和内存淘汰，再用缓存更新与哨兵故障转移的例子解释数据一致性和高可用问题。</p>
-      <a class="read-more" href="./redis-core-knowledge.html" aria-label="阅读全文：Redis核心技术知识点全集">阅读全文 »</a>
+      <p class="post-summary">从 Redis 常用数据结构和事务讲起，对比 RDB 与 AOF 持久化，区分过期清理和内存淘汰，再用缓存更新与哨兵故障转移的例子解释数据一致性和高可用问题。</p>
+      <a class="read-more" href="./redis-core-knowledge.html" aria-label="阅读全文：Redis核心技术知识点全集">阅读全文 →</a>
     </li></ol>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-database">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+</section>
+<section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topic-redis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">16</span></a></h3>
+  <ol class="interview-list"><li data-search="Redis 基础与选型 Redis 为什么快？那为什么不用它当主数据库？ 数据库 Redis"><a href="./study-117-redis.html" class="interview-link"><span>Redis 基础与选型</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 数据结构实战 Redis 常用的数据类型有哪些？底层依赖哪些数据结构？ 数据库 Redis"><a href="./study-118-redis.html" class="interview-link"><span>Redis 数据结构实战</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 线程模型与内存管理 Redis 单线程模型是怎么回事？一个线程怎么扛住大量连接？ 数据库 Redis"><a href="./study-119-redis.html" class="interview-link"><span>Redis 线程模型与内存管理</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 事务与性能优化 Redis 事务怎么用？它支持原子性吗？ 数据库 Redis"><a href="./study-120-redis.html" class="interview-link"><span>Redis 事务与性能优化</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 生产问题 缓存穿透是什么？怎么解决？ 数据库 Redis"><a href="./study-121-redis.html" class="interview-link"><span>Redis 生产问题</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 常用数据类型与命令 String 的底层实现是什么？有哪些应用场景？ 数据库 Redis"><a href="./study-122-redis.html" class="interview-link"><span>Redis 常用数据类型与命令</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Bitmap、HyperLogLog 与 Geospatial Bitmap 怎么统计活跃用户？ 数据库 Redis"><a href="./study-123-redis.html" class="interview-link"><span>Bitmap、HyperLogLog 与 Geospatial</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 跳表 为什么 Redis 的 ZSet 底层用跳表，不用平衡树？ 数据库 Redis"><a href="./study-124-redis.html" class="interview-link"><span>Redis 跳表</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 持久化：RDB 与 AOF Redis 有哪几种持久化方式？RDB 到底是什么？ 数据库 Redis"><a href="./study-125-redis.html" class="interview-link"><span>Redis 持久化：RDB 与 AOF</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="缓存读写策略 Cache Aside（旁路缓存）的读写步骤是什么？为什么先更新 DB 再删缓存？ 缓存 Redis"><a href="./study-126-cache.html" class="interview-link"><span>缓存读写策略</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 阻塞问题排查 O(n) 命令和 SAVE 为什么会阻塞 Redis？ 数据库 Redis"><a href="./study-127-redis.html" class="interview-link"><span>Redis 阻塞问题排查</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 内存碎片 Redis 内存碎片是什么？为什么会产生？ 数据库 Redis"><a href="./study-128-redis.html" class="interview-link"><span>Redis 内存碎片</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="缓存基础与多级缓存 缓存的基本思想是什么？除了缓存还有哪些&quot;空间换时间&quot;的例子？ 缓存"><a href="./study-129-cache.html" class="interview-link"><span>缓存基础与多级缓存</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 延时任务 用 Redis 过期事件监听实现延时任务的原理和缺陷是什么？ 数据库 Redis"><a href="./study-131-redis.html" class="interview-link"><span>Redis 延时任务</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Redis 集群与高可用 Redis 的高可用方案主要有哪些？主从复制、Sentinel、Cluster 分别解决什么？ 数据库 Redis"><a href="./study-132-redis.html" class="interview-link"><span>Redis 集群与高可用</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="4. 删缓存成功后，为什么仍可能读到旧值？ 业务采用“更新数据库后删除 Redis 缓存”，却偶发读到旧数据。请给出一个并发时序与验证办法。 面试自测 缓存"><a href="./study-233-cache.html" class="interview-link"><span>4. 删缓存成功后，为什么仍可能读到旧值？</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-database">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

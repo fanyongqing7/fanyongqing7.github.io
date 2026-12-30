@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,7 +81,7 @@
       <h1>数据库基础概念与范式</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1487 字</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1411 字</span>
         <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 4 分钟</span>
       </p>
       <div class="post-tags">
@@ -108,7 +106,7 @@
 
 <h2 id="q-613">数据库三大范式分别解决什么问题？能举一个违反 3NF 的例子吗？</h2>
 
-<p><strong>解答：</strong>1NF 要求属性不可再分；2NF 在 1NF 基础上消除非主属性对码的<strong>部分函数依赖</strong>（如 (学号,身份证号)→姓名，而单个学号就能定姓名，说明姓名部分依赖）；3NF 在 2NF 基础上消除非主属性对码的<strong>传递函数依赖</strong>。反例：R(学号, 姓名, 系名, 系主任) 中存在 学号→系名、系名→系主任，系主任传递依赖于学号，不符合 3NF，会导致数据冗余与插入/修改/删除异常。满足 3NF 后基本解决冗余过大和三类异常，但工程上为了查询性能也会反范式。</p>
+<p><strong>解答：</strong>用订单明细举例，假设候选键是 (订单号, 商品号)。第一范式要求每列按业务语义存单个值，把逗号分隔的商品清单拆为明细行。第二范式消除非主属性对候选键的部分依赖，只有订单号就能决定的下单时间应放回订单头。第三范式进一步处理传递依赖，例如订单号决定用户号、用户号决定当前会员等级，把当前等级存在订单表就可能产生更新异常。<a href="./mysql-01-basics.html#keys">成交时的折扣快照</a>则是这次交易的事实。</p>
 
 <p><strong>追问：</strong>什么时候会主动违反范式？</p>
 
@@ -116,7 +114,7 @@
 
 <h2 id="q-614">主键和外键有什么区别？为什么阿里规范禁止使用外键与级联？</h2>
 
-<p><strong>解答：</strong>主键唯一标识一行，必须唯一且非空，一张表只能有一个，保证实体完整性；外键指向另一张表的候选键（通常是主键），值可重复也可为 NULL，一张表可有多个，保证引用完整性。阿里手册【强制】不得使用外键与级联，一切外键概念在应用层解决：外键与级联更新只适用于单机低并发，级联更新是强阻塞操作，存在数据库更新风暴风险，且外键会降低插入速度，不适合分布式高并发集群。</p>
+<p><strong>解答：</strong>主键唯一且非空，标识本表的一行。外键约束子表对父表的引用，可配置拒绝删除或级联处理。限制外键和级联是一些团队在跨库拆分、批量操作和锁竞争下的工程约定。同库且引用完整性要求高时，<a href="https://dev.mysql.com/doc/refman/8.4/en/constraint-foreign-key.html">InnoDB 外键</a>仍有价值。省去外键后，要说明应用如何处理并发和修复不一致。</p>
 
 <p><strong>追问：</strong>不用外键后，应用层如何保证引用完整性？</p>
 
@@ -124,7 +122,7 @@
 
 <h2 id="q-615">DROP、DELETE、TRUNCATE 有什么区别？</h2>
 
-<p><strong>解答：</strong>DROP 删除表结构、数据、索引、触发器、约束，表不再存在，空间全部释放；TRUNCATE 只清数据、保留表结构，且属于 DDL、立即生效不可回滚，会重置自增值、把表和索引空间恢复到初始大小；DELETE 属于 DML，可以回滚，会写 binlog（便于恢复）所以更慢。触发器方面只有 DELETE 会触发 DELETE 触发器；执行速度一般 DROP &gt; TRUNCATE &gt; DELETE。要求&quot;清空表并重置自增主键&quot;时应选 TRUNCATE，用 DELETE 则需再 ALTER 表手工改自增起始值。</p>
+<p><strong>解答：</strong>在普通 InnoDB 表上，DELETE 删除符合条件的行，触发行删除触发器，提交前能回滚。TRUNCATE TABLE 清空数据、保留定义、重置自增计数，不触发 DELETE 触发器。DROP TABLE 连表定义一并删除。后两者是会隐式提交的 DDL，业务事务无法撤销。外键、元数据锁和表空间类型都会影响执行或空间回收，不能承诺固定速度顺序。</p>
 
 <p><strong>追问：</strong>为什么 TRUNCATE 不能回滚而 DELETE 可以？</p>
 

@@ -7,12 +7,12 @@
   <!-- 按页面层级定位同一只柴犬，支持 SVG 的浏览器可直接缩放矢量图标。 -->
   <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <meta name="description" content="Java 核心 · Java 并发编程，4 篇文章 · 面试 21。">
+  <meta name="description" content="Java 核心 · Java 并发编程，17 篇文章，21 篇面试文章。">
   <link rel="canonical" href="https://fanyongqing7.github.io/blog/category-concurrency.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hello fanyq">
   <meta property="og:title" content="Java 并发编程 · Hello fanyq">
-  <meta property="og:description" content="Java 核心 · Java 并发编程，4 篇文章 · 面试 21。">
+  <meta property="og:description" content="Java 核心 · Java 并发编程，17 篇文章，21 篇面试文章。">
   <meta property="og:url" content="https://fanyongqing7.github.io/blog/category-concurrency.html">
   <meta name="theme-color" content="#163f76">
   <!-- 在样式表生效前恢复上次的选择，避免夜间阅读时翻页先闪出白底。 -->
@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,58 +77,224 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>Java 并发编程</h1><p><a href="./category-java.html">Java 核心</a> · 4 篇文章 · 面试 21</p></div>
+    <div class="cover-text"><a href="../index.html#group-java"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>Java 核心</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="Java 核心分类"><a href="./category-java.html">全部<span>14 篇 · 面试 44</span></a><a href="./category-java-basics.html">Java 基础<span>1 篇 · 面试 5</span></a><a href="./category-collections.html">Java 集合<span>1 篇 · 面试 4</span></a><a href="./category-concurrency.html" aria-current="page">Java 并发编程<span>4 篇 · 面试 21</span></a><a href="./category-jvm.html">JVM<span>7 篇 · 面试 10</span></a><a href="./category-java-io.html">Java IO<span>1 篇 · 面试 4</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-concurrency">Java 并发编程<span>21 篇</span></a></div>
-</nav><ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="AQS|Java 并发|ReentrantLock|技术导读" data-search="一文搞懂 AQS （AbstractQueuedSynchronizer 抽象队列同步器 ）的原理 同步器子类定义获取和释放资源的规则，AQS 管理状态、排队与唤醒。沿着独占锁的获取和释放流程，观察线程何时阻塞、何时重试。 AQS Java 并发 ReentrantLock 技术导读">
-      <h2 class="post-title"><a href="./aqs-principles.html">一文搞懂 AQS （AbstractQueuedSynchronizer 抽象队列同步器 ）的原理</a></h2>
+<aside class="category-rail" data-category="java">
+  <a class="category-emblem" href="./category-java.html" aria-label="Java 核心全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="Java 核心专题"><a href="./category-java.html">全部</a><a href="./category-java-basics.html">Java 基础</a><a href="./category-collections.html">Java 集合</a><a href="./category-concurrency.html" aria-current="page">Java 并发编程</a><a href="./category-jvm.html">JVM</a><a href="./category-java-io.html">Java IO</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>Java 并发编程</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="category-posts">
+  <h3><svg aria-hidden="true"><use href="#i-read"/></svg>文章<span class="category-count">17</span><a class="skip-interviews" href="#related">跳到面试专题 ↓</a></h3>
+  <ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="Java|JUC|并发编程|学习路线" data-search="JUC 学习地图｜Java 并发核心知识点与源码索引 按知识点查阅 Java 并发的 12 个独立专题。可直接定位 synchronized 锁升级、JMM 可见性、线程池执行流程、AQS 等原理和版本差异，附插图、实验与自测。 Java JUC 并发编程 学习路线">
+      <h4 class="post-title"><a href="./juc-00-guide.html">JUC 学习地图｜Java 并发核心知识点与源码索引</a></h4>
       <div class="post-meta">
-        <time datetime="2026-03-05"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2026-03-05</time>
-        <a href="./category-concurrency.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Java 并发编程</a>
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B">并发编程</a> / <a href="./index.html?tag=%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF">学习路线</a></span>
+      </div>
+      <p class="post-summary">按知识点查阅 Java 并发的 12 个独立专题。可直接定位 synchronized 锁升级、JMM 可见性、线程池执行流程、AQS 等原理和版本差异，附插图、实验与自测。</p>
+      <a class="read-more" href="./juc-00-guide.html" aria-label="阅读全文：JUC 学习地图｜Java 并发核心知识点与源码索引">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|Thread|线程中断" data-search="JUC 01｜线程六种状态、join 与协作式中断 Thread 如何启动、等待和取消？区分六种线程状态，掌握 join 的返回条件和中断标志的变化，再用源码和争锁实验验证。 Java JUC Thread 线程中断">
+      <h4 class="post-title"><a href="./juc-01-threads.html">JUC 01｜线程六种状态、join 与协作式中断</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=Thread">Thread</a> / <a href="./index.html?tag=%E7%BA%BF%E7%A8%8B%E4%B8%AD%E6%96%AD">线程中断</a></span>
+      </div>
+      <p class="post-summary">Thread 如何启动、等待和取消？区分六种线程状态，掌握 join 的返回条件和中断标志的变化，再用源码和争锁实验验证。</p>
+      <a class="read-more" href="./juc-01-threads.html" aria-label="阅读全文：JUC 01｜线程六种状态、join 与协作式中断">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|JMM|volatile" data-search="JUC 02｜JMM、happens-before 与 volatile 的边界 Java 内存模型如何决定一次读取能看到哪些写入？从 volatile 的正确用法出发，推导跨线程可见性，解释双重检查锁、内存屏障和复合操作的限制。 Java JUC JMM volatile">
+      <h4 class="post-title"><a href="./juc-02-jmm.html">JUC 02｜JMM、happens-before 与 volatile 的边界</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=JMM">JMM</a> / <a href="./index.html?tag=volatile">volatile</a></span>
+      </div>
+      <p class="post-summary">Java 内存模型如何决定一次读取能看到哪些写入？从 volatile 的正确用法出发，推导跨线程可见性，解释双重检查锁、内存屏障和复合操作的限制。</p>
+      <a class="read-more" href="./juc-02-jmm.html" aria-label="阅读全文：JUC 02｜JMM、happens-before 与 volatile 的边界">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|synchronized|Monitor" data-search="JUC 03｜synchronized 的用法、底层原理与锁升级 synchronized 锁的是谁？从三种写法、互斥与可见性讲到字节码和 Monitor，对比 JDK 6、7、8 的 HotSpot 实现，拆解偏向撤销、轻量级加锁和监视器膨胀的触发条件。 Java JUC synchronized Monitor">
+      <h4 class="post-title"><a href="./juc-03-synchronized.html">JUC 03｜synchronized 的用法、底层原理与锁升级</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=synchronized">synchronized</a> / <a href="./index.html?tag=Monitor">Monitor</a></span>
+      </div>
+      <p class="post-summary">synchronized 锁的是谁？从三种写法、互斥与可见性讲到字节码和 Monitor，对比 JDK 6、7、8 的 HotSpot 实现，拆解偏向撤销、轻量级加锁和监视器膨胀的触发条件。</p>
+      <a class="read-more" href="./juc-03-synchronized.html" aria-label="阅读全文：JUC 03｜synchronized 的用法、底层原理与锁升级">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|CAS|ABA|LongAdder" data-search="JUC 04｜CAS 的原理、用法与 ABA 问题 CAS 怎样避免并发更新互相覆盖？先学 compareAndSet 的用法，再看失败重试、ABA 和版本戳，最后比较 AtomicLong 与 LongAdder 的取舍。 Java JUC CAS ABA LongAdder">
+      <h4 class="post-title"><a href="./juc-04-cas.html">JUC 04｜CAS 的原理、用法与 ABA 问题</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=CAS">CAS</a> / <a href="./index.html?tag=ABA">ABA</a> / <a href="./index.html?tag=LongAdder">LongAdder</a></span>
+      </div>
+      <p class="post-summary">CAS 怎样避免并发更新互相覆盖？先学 compareAndSet 的用法，再看失败重试、ABA 和版本戳，最后比较 AtomicLong 与 LongAdder 的取舍。</p>
+      <a class="read-more" href="./juc-04-cas.html" aria-label="阅读全文：JUC 04｜CAS 的原理、用法与 ABA 问题">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|ReentrantLock|Condition|读写锁" data-search="JUC 05｜ReentrantLock 的用法、重入原理与公平性 什么时候需要显式锁？从 lock 与 unlock 的配对写法开始，理解可重入、公平与非公平，再看 Condition 等待期间如何释放和恢复锁。 Java JUC ReentrantLock Condition 读写锁">
+      <h4 class="post-title"><a href="./juc-05-locks.html">JUC 05｜ReentrantLock 的用法、重入原理与公平性</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=ReentrantLock">ReentrantLock</a> / <a href="./index.html?tag=Condition">Condition</a> / <a href="./index.html?tag=%E8%AF%BB%E5%86%99%E9%94%81">读写锁</a></span>
+      </div>
+      <p class="post-summary">什么时候需要显式锁？从 lock 与 unlock 的配对写法开始，理解可重入、公平与非公平，再看 Condition 等待期间如何释放和恢复锁。</p>
+      <a class="read-more" href="./juc-05-locks.html" aria-label="阅读全文：JUC 05｜ReentrantLock 的用法、重入原理与公平性">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|CountDownLatch|CyclicBarrier|Semaphore" data-search="JUC 06｜CountDownLatch、CyclicBarrier 和 Semaphore 怎么选？ 等待一组任务结束、多个线程分轮会合、限制同时进入的线程数，各该用什么？分别看三种同步器的用法、计数原理和超时后果。 Java JUC CountDownLatch CyclicBarrier Semaphore">
+      <h4 class="post-title"><a href="./juc-06-tools.html">JUC 06｜CountDownLatch、CyclicBarrier 和 Semaphore 怎么选？</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=CountDownLatch">CountDownLatch</a> / <a href="./index.html?tag=CyclicBarrier">CyclicBarrier</a> / <a href="./index.html?tag=Semaphore">Semaphore</a></span>
+      </div>
+      <p class="post-summary">等待一组任务结束、多个线程分轮会合、限制同时进入的线程数，各该用什么？分别看三种同步器的用法、计数原理和超时后果。</p>
+      <a class="read-more" href="./juc-06-tools.html" aria-label="阅读全文：JUC 06｜CountDownLatch、CyclicBarrier 和 Semaphore 怎么选？">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|ConcurrentHashMap|BlockingQueue" data-search="JUC 07｜ConcurrentHashMap 怎么用？从分段锁到桶锁 ConcurrentHashMap 如何支持多线程读写？从单键更新的正确用法开始，对比 JDK 7 的 Segment 分段锁和 JDK 8 的桶级同步，再解释并发读取、扩容与原子性的边界。 Java JUC ConcurrentHashMap BlockingQueue">
+      <h4 class="post-title"><a href="./juc-07-collections.html">JUC 07｜ConcurrentHashMap 怎么用？从分段锁到桶锁</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=ConcurrentHashMap">ConcurrentHashMap</a> / <a href="./index.html?tag=BlockingQueue">BlockingQueue</a></span>
+      </div>
+      <p class="post-summary">ConcurrentHashMap 如何支持多线程读写？从单键更新的正确用法开始，对比 JDK 7 的 Segment 分段锁和 JDK 8 的桶级同步，再解释并发读取、扩容与原子性的边界。</p>
+      <a class="read-more" href="./juc-07-collections.html" aria-label="阅读全文：JUC 07｜ConcurrentHashMap 怎么用？从分段锁到桶锁">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|ThreadLocal|ThreadLocalMap" data-search="JUC 08｜ThreadLocal 的用法与内存泄漏 ThreadLocal 让每条线程保存自己的值。掌握 set、get、remove 的用法，区分线程复用导致的旧值残留与弱键被回收后的内存泄漏，再看 ThreadLocalMap 如何处理冲突和清理。 Java JUC ThreadLocal ThreadLocalMap">
+      <h4 class="post-title"><a href="./juc-08-threadlocal.html">JUC 08｜ThreadLocal 的用法与内存泄漏</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=ThreadLocal">ThreadLocal</a> / <a href="./index.html?tag=ThreadLocalMap">ThreadLocalMap</a></span>
+      </div>
+      <p class="post-summary">ThreadLocal 让每条线程保存自己的值。掌握 set、get、remove 的用法，区分线程复用导致的旧值残留与弱键被回收后的内存泄漏，再看 ThreadLocalMap 如何处理冲突和清理。</p>
+      <a class="read-more" href="./juc-08-threadlocal.html" aria-label="阅读全文：JUC 08｜ThreadLocal 的用法与内存泄漏">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|ThreadPoolExecutor|线程池" data-search="JUC 09｜ThreadPoolExecutor 的七个参数与执行流程 线程池如何复用线程、控制并发和处理过载？先掌握七个参数，再按任务的提交顺序理解核心线程、队列、扩容和拒绝，最后深入 Worker 与关闭流程。 Java JUC ThreadPoolExecutor 线程池">
+      <h4 class="post-title"><a href="./juc-09-pool.html">JUC 09｜ThreadPoolExecutor 的七个参数与执行流程</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=ThreadPoolExecutor">ThreadPoolExecutor</a> / <a href="./index.html?tag=%E7%BA%BF%E7%A8%8B%E6%B1%A0">线程池</a></span>
+      </div>
+      <p class="post-summary">线程池如何复用线程、控制并发和处理过载？先掌握七个参数，再按任务的提交顺序理解核心线程、队列、扩容和拒绝，最后深入 Worker 与关闭流程。</p>
+      <a class="read-more" href="./juc-09-pool.html" aria-label="阅读全文：JUC 09｜ThreadPoolExecutor 的七个参数与执行流程">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|FutureTask|CompletableFuture|异步编程" data-search="JUC 10｜CompletableFuture 的用法、执行原理与异常处理 从创建异步任务到串联、合并和处理异常，弄清 CompletableFuture 的回调由谁执行，结果如何传播，以及等待超时和取消能影响谁。 Java JUC FutureTask CompletableFuture 异步编程">
+      <h4 class="post-title"><a href="./juc-10-async.html">JUC 10｜CompletableFuture 的用法、执行原理与异常处理</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=FutureTask">FutureTask</a> / <a href="./index.html?tag=CompletableFuture">CompletableFuture</a> / <a href="./index.html?tag=%E5%BC%82%E6%AD%A5%E7%BC%96%E7%A8%8B">异步编程</a></span>
+      </div>
+      <p class="post-summary">从创建异步任务到串联、合并和处理异常，弄清 CompletableFuture 的回调由谁执行，结果如何传播，以及等待超时和取消能影响谁。</p>
+      <a class="read-more" href="./juc-10-async.html" aria-label="阅读全文：JUC 10｜CompletableFuture 的用法、执行原理与异常处理">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|AQS|ReentrantLock|LockSupport" data-search="JUC 11｜AQS 的独占获取、释放与共享传播 AQS 如何把一次获取失败变成排队、挂起和重试？沿 ReentrantLock 的 lock 与 unlock 读懂独占流程，再分析共享传播、条件队列、取消和 JDK 版本差异。 Java JUC AQS ReentrantLock LockSupport">
+      <h4 class="post-title"><a href="./juc-11-aqs.html">JUC 11｜AQS 的独占获取、释放与共享传播</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=AQS">AQS</a> / <a href="./index.html?tag=ReentrantLock">ReentrantLock</a> / <a href="./index.html?tag=LockSupport">LockSupport</a></span>
+      </div>
+      <p class="post-summary">AQS 如何把一次获取失败变成排队、挂起和重试？沿 ReentrantLock 的 lock 与 unlock 读懂独占流程，再分析共享传播、条件队列、取消和 JDK 版本差异。</p>
+      <a class="read-more" href="./juc-11-aqs.html" aria-label="阅读全文：JUC 11｜AQS 的独占获取、释放与共享传播">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="Java|JUC|死锁|性能排查|虚拟线程" data-search="JUC 12｜死锁、活锁与饥饿的诊断和预防 如何区分死锁、活锁、饥饿和正常等待？从线程转储找到等待关系，判断锁环是否成立，用全局锁顺序预防死锁，再验证 ThreadMXBean 的检测范围。 Java JUC 死锁 性能排查 虚拟线程">
+      <h4 class="post-title"><a href="./juc-12-diagnostics.html">JUC 12｜死锁、活锁与饥饿的诊断和预防</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-12-23</time>
+        
+        <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JUC">JUC</a> / <a href="./index.html?tag=%E6%AD%BB%E9%94%81">死锁</a> / <a href="./index.html?tag=%E6%80%A7%E8%83%BD%E6%8E%92%E6%9F%A5">性能排查</a> / <a href="./index.html?tag=%E8%99%9A%E6%8B%9F%E7%BA%BF%E7%A8%8B">虚拟线程</a></span>
+      </div>
+      <p class="post-summary">如何区分死锁、活锁、饥饿和正常等待？从线程转储找到等待关系，判断锁环是否成立，用全局锁顺序预防死锁，再验证 ThreadMXBean 的检测范围。</p>
+      <a class="read-more" href="./juc-12-diagnostics.html" aria-label="阅读全文：JUC 12｜死锁、活锁与饥饿的诊断和预防">阅读全文 →</a>
+    </li>
+<li class="post-row" data-post-row data-tags="AQS|Java 并发|ReentrantLock|技术导读" data-search="一文搞懂 AQS （AbstractQueuedSynchronizer 抽象队列同步器 ）的原理 同步器子类定义获取和释放资源的规则，AQS 管理状态、排队与唤醒。沿着独占锁的获取和释放流程，观察线程何时阻塞、何时重试。 AQS Java 并发 ReentrantLock 技术导读">
+      <h4 class="post-title"><a href="./aqs-principles.html">一文搞懂 AQS （AbstractQueuedSynchronizer 抽象队列同步器 ）的原理</a></h4>
+      <div class="post-meta">
+        <time datetime="2026-03-05"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-03-05</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=AQS">AQS</a> / <a href="./index.html?tag=Java%20%E5%B9%B6%E5%8F%91">Java 并发</a> / <a href="./index.html?tag=ReentrantLock">ReentrantLock</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：同步器子类定义获取和释放资源的规则，AQS 管理状态、排队与唤醒。沿着独占锁的获取和释放流程，观察线程何时阻塞、何时重试。</p>
-      <a class="read-more" href="./aqs-principles.html" aria-label="阅读全文：一文搞懂 AQS （AbstractQueuedSynchronizer 抽象队列同步器 ）的原理">阅读全文 »</a>
+      <p class="post-summary">同步器子类定义获取和释放资源的规则，AQS 管理状态、排队与唤醒。沿着独占锁的获取和释放流程，观察线程何时阻塞、何时重试。</p>
+      <a class="read-more" href="./aqs-principles.html" aria-label="阅读全文：一文搞懂 AQS （AbstractQueuedSynchronizer 抽象队列同步器 ）的原理">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="synchronized|Monitor|ReentrantLock|技术导读" data-search="一文搞懂synchronized实现原理 对象监视器用持有线程和重入计数管理同步访问。对照 synchronized 与 ReentrantLock 的代码，理解自动释放、中断等待和公平性对选型的影响。 synchronized Monitor ReentrantLock 技术导读">
-      <h2 class="post-title"><a href="./synchronized-monitor.html">一文搞懂synchronized实现原理</a></h2>
+      <h4 class="post-title"><a href="./synchronized-monitor.html">一文搞懂synchronized实现原理</a></h4>
       <div class="post-meta">
-        <time datetime="2026-03-05"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2026-03-05</time>
-        <a href="./category-concurrency.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Java 并发编程</a>
+        <time datetime="2026-03-05"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-03-05</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=synchronized">synchronized</a> / <a href="./index.html?tag=Monitor">Monitor</a> / <a href="./index.html?tag=ReentrantLock">ReentrantLock</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：对象监视器用持有线程和重入计数管理同步访问。对照 synchronized 与 ReentrantLock 的代码，理解自动释放、中断等待和公平性对选型的影响。</p>
-      <a class="read-more" href="./synchronized-monitor.html" aria-label="阅读全文：一文搞懂synchronized实现原理">阅读全文 »</a>
+      <p class="post-summary">对象监视器用持有线程和重入计数管理同步访问。对照 synchronized 与 ReentrantLock 的代码，理解自动释放、中断等待和公平性对选型的影响。</p>
+      <a class="read-more" href="./synchronized-monitor.html" aria-label="阅读全文：一文搞懂synchronized实现原理">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="Java 并发|ThreadLocal|内存泄漏|技术导读" data-search="彻底理解Java并发：ThreadLocal详解 ThreadLocal 把值存在当前线程的 ThreadLocalMap 中。键使用弱引用，但值仍可能随线程存活，在线程池中使用后要及时调用 remove() 清理。 Java 并发 ThreadLocal 内存泄漏 技术导读">
-      <h2 class="post-title"><a href="./threadlocal-internals.html">彻底理解Java并发：ThreadLocal详解</a></h2>
+      <h4 class="post-title"><a href="./threadlocal-internals.html">彻底理解Java并发：ThreadLocal详解</a></h4>
       <div class="post-meta">
-        <time datetime="2022-11-07"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2022-11-07</time>
-        <a href="./category-concurrency.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Java 并发编程</a>
+        <time datetime="2022-11-07"><svg aria-hidden="true"><use href="#i-clock"/></svg>2022-11-07</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java%20%E5%B9%B6%E5%8F%91">Java 并发</a> / <a href="./index.html?tag=ThreadLocal">ThreadLocal</a> / <a href="./index.html?tag=%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F">内存泄漏</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：ThreadLocal 把值存在当前线程的 ThreadLocalMap 中。键使用弱引用，但值仍可能随线程存活，在线程池中使用后要及时调用 remove() 清理。</p>
-      <a class="read-more" href="./threadlocal-internals.html" aria-label="阅读全文：彻底理解Java并发：ThreadLocal详解">阅读全文 »</a>
+      <p class="post-summary">ThreadLocal 把值存在当前线程的 ThreadLocalMap 中。键使用弱引用，但值仍可能随线程存活，在线程池中使用后要及时调用 remove() 清理。</p>
+      <a class="read-more" href="./threadlocal-internals.html" aria-label="阅读全文：彻底理解Java并发：ThreadLocal详解">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="synchronized|CAS|锁优化|HotSpot|技术导读" data-search="synchronized底层实现原理&amp;CAS操作&amp;偏向锁、轻量级锁，重量级锁、自旋锁、自适应自旋锁、锁消除、锁粗化 从 monitorenter 和 monitorexit 看同步块的进入与退出，再用对象头、CAS 和线程竞争解释早期 HotSpot 的锁优化，最后讨论如何缩短持锁时间、拆分锁粒度。 synchronized CAS 锁优化 HotSpot 技术导读">
-      <h2 class="post-title"><a href="./synchronized-lock-optimization.html">synchronized底层实现原理&amp;CAS操作&amp;偏向锁、轻量级锁，重量级锁、自旋锁、自适应自旋锁、锁消除、锁粗化</a></h2>
+      <h4 class="post-title"><a href="./synchronized-lock-optimization.html">synchronized底层实现原理&amp;CAS操作&amp;偏向锁、轻量级锁，重量级锁、自旋锁、自适应自旋锁、锁消除、锁粗化</a></h4>
       <div class="post-meta">
-        <time datetime="2018-11-28"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2018-11-28</time>
-        <a href="./category-concurrency.html"><svg aria-hidden="true"><use href="#i-category"/></svg>Java 并发编程</a>
+        <time datetime="2018-11-28"><svg aria-hidden="true"><use href="#i-clock"/></svg>2018-11-28</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=synchronized">synchronized</a> / <a href="./index.html?tag=CAS">CAS</a> / <a href="./index.html?tag=%E9%94%81%E4%BC%98%E5%8C%96">锁优化</a> / <a href="./index.html?tag=HotSpot">HotSpot</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：从 monitorenter 和 monitorexit 看同步块的进入与退出，再用对象头、CAS 和线程竞争解释早期 HotSpot 的锁优化，最后讨论如何缩短持锁时间、拆分锁粒度。</p>
-      <a class="read-more" href="./synchronized-lock-optimization.html" aria-label="阅读全文：synchronized底层实现原理&amp;CAS操作&amp;偏向锁、轻量级锁，重量级锁、自旋锁、自适应自旋锁、锁消除、锁粗化">阅读全文 »</a>
+      <p class="post-summary">从 monitorenter 和 monitorexit 看同步块的进入与退出，再用对象头、CAS 和线程竞争解释早期 HotSpot 的锁优化，最后讨论如何缩短持锁时间、拆分锁粒度。</p>
+      <a class="read-more" href="./synchronized-lock-optimization.html" aria-label="阅读全文：synchronized底层实现原理&amp;CAS操作&amp;偏向锁、轻量级锁，重量级锁、自旋锁、自适应自旋锁、锁消除、锁粗化">阅读全文 →</a>
     </li></ol>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-java">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+</section>
+<section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topic-concurrency"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">21</span></a></h3>
+  <ol class="interview-list"><li data-search="线程与进程基础（并发面试题·上） 线程和进程是什么关系？为什么虚拟机和本地方法栈是线程私有的？ Java 并发"><a href="./study-010-concurrency.html" class="interview-link"><span>线程与进程基础（并发面试题·上）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="volatile 与 JMM（并发面试题·中） volatile 如何保证可见性？ Java 并发"><a href="./study-011-concurrency.html" class="interview-link"><span>volatile 与 JMM（并发面试题·中）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="锁与同步（并发面试题·中） 悲观锁和乐观锁的区别与实现方式？ Java 并发"><a href="./study-012-concurrency.html" class="interview-link"><span>锁与同步（并发面试题·中）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="ThreadLocal 进阶（并发面试题·下） ThreadLocal 的值到底存在哪里？ Java 并发"><a href="./study-013-concurrency.html" class="interview-link"><span>ThreadLocal 进阶（并发面试题·下）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="线程池深度（并发面试题·下） 线程池的核心线程会被回收吗？空闲时处于什么状态？ Java 线程池"><a href="./study-014-thread-pool.html" class="interview-link"><span>线程池深度（并发面试题·下）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Future 与异步编排（并发面试题·下） Future 有什么用？有什么局限？CompletableFuture 补了什么？ Java 异步编程"><a href="./study-015-async.html" class="interview-link"><span>Future 与异步编排（并发面试题·下）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="AQS 派生同步工具（并发面试题·下） Semaphore 有什么用？原理是什么？ Java 并发"><a href="./study-016-concurrency.html" class="interview-link"><span>AQS 派生同步工具（并发面试题·下）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="锁的本质与分类（java-lock） 一把锁到底保护什么？为什么说「对象被加锁就安全了」是错的？ Java 并发"><a href="./study-017-concurrency.html" class="interview-link"><span>锁的本质与分类（java-lock）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="乐观锁与悲观锁（optimistic-lock-and-pessimistic-lock） 悲观锁和乐观锁的核心区别是什么？ Java 并发"><a href="./study-018-concurrency.html" class="interview-link"><span>乐观锁与悲观锁（optimistic-lock-and-pessimistic-lock）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="CAS 详解（cas） Java 中 CAS 是如何实现的？ Java 并发"><a href="./study-019-concurrency.html" class="interview-link"><span>CAS 详解（cas）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="JMM 与 happens-before（jmm） 什么是指令重排序？为什么单线程没问题、多线程会出问题？ Java 并发"><a href="./study-020-concurrency.html" class="interview-link"><span>JMM 与 happens-before（jmm）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="线程池参数与生命周期（java-thread-pool-summary） ThreadPoolExecutor 的 7 个构造参数分别是什么？哪三个最重要？ Java 线程池"><a href="./study-021-thread-pool.html" class="interview-link"><span>线程池参数与生命周期（java-thread-pool-summary）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="线程池工程实践（java-thread-pool-best-practices） 业务线程池应该怎么声明？线程工厂有什么要求？ Java 线程池"><a href="./study-022-thread-pool.html" class="interview-link"><span>线程池工程实践（java-thread-pool-best-practices）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="ThreadLocal 原理与源码（threadlocal） ThreadLocalMap 的数据结构是什么样的？为什么能实现线程隔离？ Java 并发"><a href="./study-023-concurrency.html" class="interview-link"><span>ThreadLocal 原理与源码（threadlocal）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="并发容器（java-concurrent-collections） ConcurrentHashMap 在 JDK 7 和 JDK 8 中的实现有什么不同？ Java 并发"><a href="./study-024-concurrency.html" class="interview-link"><span>并发容器（java-concurrent-collections）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="原子类（atomic-classes） JUC 原子类分哪几类？它们靠什么保证原子性？ Java 并发"><a href="./study-025-concurrency.html" class="interview-link"><span>原子类（atomic-classes）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="CompletableFuture（completablefuture-intro） Future 有哪些经典方法？它有什么局限？ Java 并发"><a href="./study-026-concurrency.html" class="interview-link"><span>CompletableFuture（completablefuture-intro）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="AQS 原理（aqs） AQS 是什么？它解决了什么问题？ Java 并发"><a href="./study-027-concurrency.html" class="interview-link"><span>AQS 原理（aqs）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="ReentrantLock 源码与应用（reentrantlock） ReentrantLock 有哪些特性？它和 synchronized 的使用方式有什么区别？ Java 并发"><a href="./study-028-concurrency.html" class="interview-link"><span>ReentrantLock 源码与应用（reentrantlock）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="虚拟线程（virtual-thread） 什么是虚拟线程？它和平台线程、操作系统线程是什么关系？ Java 并发"><a href="./study-029-concurrency.html" class="interview-link"><span>虚拟线程（virtual-thread）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="1. 线程池满了，为什么不能只把队列调大？ 一个接口的 P99 从 200 ms 升到 5 s，线程池活跃线程数已到上限、队列持续增长、CPU 却不高。你如何定位并止损？ 面试自测 线程池"><a href="./study-230-thread-pool.html" class="interview-link"><span>1. 线程池满了，为什么不能只把队列调大？</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-java">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

@@ -7,12 +7,12 @@
   <!-- 按页面层级定位同一只柴犬，支持 SVG 的浏览器可直接缩放矢量图标。 -->
   <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
-  <meta name="description" content="Java 核心 · JVM，7 篇文章 · 面试 10。">
+  <meta name="description" content="Java 核心 · JVM，7 篇文章，10 篇面试文章。">
   <link rel="canonical" href="https://fanyongqing7.github.io/blog/category-jvm.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hello fanyq">
   <meta property="og:title" content="JVM · Hello fanyq">
-  <meta property="og:description" content="Java 核心 · JVM，7 篇文章 · 面试 10。">
+  <meta property="og:description" content="Java 核心 · JVM，7 篇文章，10 篇面试文章。">
   <meta property="og:url" content="https://fanyongqing7.github.io/blog/category-jvm.html">
   <meta name="theme-color" content="#163f76">
   <!-- 在样式表生效前恢复上次的选择，避免夜间阅读时翻页先闪出白底。 -->
@@ -35,7 +35,8 @@
   <!-- 禁用脚本时只隐藏依赖即时筛选的操作，文章和原生菜单链接仍可阅读、访问。 -->
   <noscript><style>.menu-search,.archive-tools{display:none}</style></noscript>
   <script src="../assets/blog.js" defer></script>
-  
+  <link rel="stylesheet" href="../assets/category.css">
+  <script src="../assets/category.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -48,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -64,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories" aria-current="page"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -78,88 +77,113 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
     </button>
-    <div class="cover-text"><h1>JVM</h1><p><a href="./category-java.html">Java 核心</a> · 7 篇文章 · 面试 10</p></div>
+    <div class="cover-text"><a href="../index.html#group-java"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>文章分类</a><h1>Java 核心</h1></div>
   </header>
   <!-- 所有博客内容共享同一阅读栏，跳转时越过头图并接收键盘焦点。 -->
   <main id="main" tabindex="-1">
-<nav class="category-switch" aria-label="Java 核心分类"><a href="./category-java.html">全部<span>14 篇 · 面试 44</span></a><a href="./category-java-basics.html">Java 基础<span>1 篇 · 面试 5</span></a><a href="./category-collections.html">Java 集合<span>1 篇 · 面试 4</span></a><a href="./category-concurrency.html">Java 并发编程<span>4 篇 · 面试 21</span></a><a href="./category-jvm.html" aria-current="page">JVM<span>7 篇 · 面试 10</span></a><a href="./category-java-io.html">Java IO<span>1 篇 · 面试 4</span></a></nav>
-<nav class="topic-links" id="topics" aria-label="面试专题">
-  <h2>前往面试专题</h2>
-  <div class="category-switch"><a href="./category-interview.html#topic-jvm">JVM<span>10 篇</span></a></div>
-</nav><ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="JVM|CMS|垃圾回收|G1|技术导读" data-search="【JVM虚拟机】垃圾回收GC：垃圾收集器：CMS：核心原理、回收流程、优缺点、废弃原因 CMS 让标记和清除尽可能与应用线程并发执行，缩短老年代回收时的停顿。沿回收流程分析增量更新、浮动垃圾和内存碎片，再与 G1 的分区回收机制对照。 JVM CMS 垃圾回收 G1 技术导读">
-      <h2 class="post-title"><a href="./jvm-cms-collector.html">【JVM虚拟机】垃圾回收GC：垃圾收集器：CMS：核心原理、回收流程、优缺点、废弃原因</a></h2>
+<aside class="category-rail" data-category="java">
+  <a class="category-emblem" href="./category-java.html" aria-label="Java 核心全部文章">专题目录</a>
+  <button type="button" hidden aria-label="向前浏览专题"></button>
+  <nav class="category-switch" aria-label="Java 核心专题"><a href="./category-java.html">全部</a><a href="./category-java-basics.html">Java 基础</a><a href="./category-collections.html">Java 集合</a><a href="./category-concurrency.html">Java 并发编程</a><a href="./category-jvm.html" aria-current="page">JVM</a><a href="./category-java-io.html">Java IO</a></nav>
+  <button type="button" hidden aria-label="向后浏览专题"></button>
+</aside>
+<div class="category-content">
+  <div class="category-toolbar"><h2>JVM</h2><label class="category-search" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Z"/></svg>
+    <input type="search" data-category-search aria-label="搜索当前分类" placeholder="搜索当前分类">
+  </label></div>
+  <section class="category-posts">
+  <h3><svg aria-hidden="true"><use href="#i-read"/></svg>文章<span class="category-count">7</span><a class="skip-interviews" href="#related">跳到面试专题 ↓</a></h3>
+  <ol class="post-list" aria-label="博客文章"><li class="post-row" data-post-row data-tags="JVM|CMS|垃圾回收|G1|技术导读" data-search="【JVM虚拟机】垃圾回收GC：垃圾收集器：CMS：核心原理、回收流程、优缺点、废弃原因 CMS 让标记和清除尽可能与应用线程并发执行，缩短老年代回收时的停顿。沿回收流程分析增量更新、浮动垃圾和内存碎片，再与 G1 的分区回收机制对照。 JVM CMS 垃圾回收 G1 技术导读">
+      <h4 class="post-title"><a href="./jvm-cms-collector.html">【JVM虚拟机】垃圾回收GC：垃圾收集器：CMS：核心原理、回收流程、优缺点、废弃原因</a></h4>
       <div class="post-meta">
-        <time datetime="2026-05-28"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2026-05-28</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2026-05-28"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-05-28</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=CMS">CMS</a> / <a href="./index.html?tag=%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6">垃圾回收</a> / <a href="./index.html?tag=G1">G1</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：CMS 让标记和清除尽可能与应用线程并发执行，缩短老年代回收时的停顿。沿回收流程分析增量更新、浮动垃圾和内存碎片，再与 G1 的分区回收机制对照。</p>
-      <a class="read-more" href="./jvm-cms-collector.html" aria-label="阅读全文：【JVM虚拟机】垃圾回收GC：垃圾收集器：CMS：核心原理、回收流程、优缺点、废弃原因">阅读全文 »</a>
+      <p class="post-summary">CMS 让标记和清除尽可能与应用线程并发执行，缩短老年代回收时的停顿。沿回收流程分析增量更新、浮动垃圾和内存碎片，再与 G1 的分区回收机制对照。</p>
+      <a class="read-more" href="./jvm-cms-collector.html" aria-label="阅读全文：【JVM虚拟机】垃圾回收GC：垃圾收集器：CMS：核心原理、回收流程、优缺点、废弃原因">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="JVM|垃圾回收|CMS|G1|技术导读" data-search="【JVM】垃圾回收算法 &amp;&amp; 垃圾回收器 &amp;&amp; 一个对象的生命周期 从 GC Roots 出发可以判断对象是否仍然可达。复制、清除和整理三种做法各有空间与时间成本，这些取舍也体现在 CMS 和 G1 的回收过程里。 JVM 垃圾回收 CMS G1 技术导读">
-      <h2 class="post-title"><a href="./jvm-gc-object-lifecycle.html">【JVM】垃圾回收算法 &amp;&amp; 垃圾回收器 &amp;&amp; 一个对象的生命周期</a></h2>
+      <h4 class="post-title"><a href="./jvm-gc-object-lifecycle.html">【JVM】垃圾回收算法 &amp;&amp; 垃圾回收器 &amp;&amp; 一个对象的生命周期</a></h4>
       <div class="post-meta">
-        <time datetime="2026-04-26"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2026-04-26</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2026-04-26"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-04-26</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6">垃圾回收</a> / <a href="./index.html?tag=CMS">CMS</a> / <a href="./index.html?tag=G1">G1</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：从 GC Roots 出发可以判断对象是否仍然可达。复制、清除和整理三种做法各有空间与时间成本，这些取舍也体现在 CMS 和 G1 的回收过程里。</p>
-      <a class="read-more" href="./jvm-gc-object-lifecycle.html" aria-label="阅读全文：【JVM】垃圾回收算法 &amp;&amp; 垃圾回收器 &amp;&amp; 一个对象的生命周期">阅读全文 »</a>
+      <p class="post-summary">从 GC Roots 出发可以判断对象是否仍然可达。复制、清除和整理三种做法各有空间与时间成本，这些取舍也体现在 CMS 和 G1 的回收过程里。</p>
+      <a class="read-more" href="./jvm-gc-object-lifecycle.html" aria-label="阅读全文：【JVM】垃圾回收算法 &amp;&amp; 垃圾回收器 &amp;&amp; 一个对象的生命周期">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="Java|JVM|类加载|垃圾回收|技术导读" data-search="JVM：内存、类加载与垃圾回收 执行 Java 方法时，线程在自己的栈里保存调用现场，多个线程可共享堆里的对象。类加载器把字节码带入 JVM，垃圾收集器跟踪哪些对象仍能从 GC Roots 到达。 Java JVM 类加载 垃圾回收 技术导读">
-      <h2 class="post-title"><a href="./jvm-memory-loading-gc.html">JVM：内存、类加载与垃圾回收</a></h2>
+      <h4 class="post-title"><a href="./jvm-memory-loading-gc.html">JVM：内存、类加载与垃圾回收</a></h4>
       <div class="post-meta">
-        <time datetime="2026-01-12"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2026-01-12</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2026-01-12"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026-01-12</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=%E7%B1%BB%E5%8A%A0%E8%BD%BD">类加载</a> / <a href="./index.html?tag=%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6">垃圾回收</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：执行 Java 方法时，线程在自己的栈里保存调用现场，多个线程可共享堆里的对象。类加载器把字节码带入 JVM，垃圾收集器跟踪哪些对象仍能从 GC Roots 到达。</p>
-      <a class="read-more" href="./jvm-memory-loading-gc.html" aria-label="阅读全文：JVM：内存、类加载与垃圾回收">阅读全文 »</a>
+      <p class="post-summary">执行 Java 方法时，线程在自己的栈里保存调用现场，多个线程可共享堆里的对象。类加载器把字节码带入 JVM，垃圾收集器跟踪哪些对象仍能从 GC Roots 到达。</p>
+      <a class="read-more" href="./jvm-memory-loading-gc.html" aria-label="阅读全文：JVM：内存、类加载与垃圾回收">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="JVM|垃圾回收|GC 日志|技术导读" data-search="JVM 内存模型与垃圾回收机制深度解析 排查 JVM 内存问题，先区分线程私有区域和共享区域，再结合对象可达性、堆转储与 GC 日志，定位内存泄漏或频繁回收的原因。 JVM 垃圾回收 GC 日志 技术导读">
-      <h2 class="post-title"><a href="./jvm-memory-and-gc-tuning.html">JVM 内存模型与垃圾回收机制深度解析</a></h2>
+      <h4 class="post-title"><a href="./jvm-memory-and-gc-tuning.html">JVM 内存模型与垃圾回收机制深度解析</a></h4>
       <div class="post-meta">
-        <time datetime="2025-06-14"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2025-06-14</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2025-06-14"><svg aria-hidden="true"><use href="#i-clock"/></svg>2025-06-14</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6">垃圾回收</a> / <a href="./index.html?tag=GC%20%E6%97%A5%E5%BF%97">GC 日志</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：排查 JVM 内存问题，先区分线程私有区域和共享区域，再结合对象可达性、堆转储与 GC 日志，定位内存泄漏或频繁回收的原因。</p>
-      <a class="read-more" href="./jvm-memory-and-gc-tuning.html" aria-label="阅读全文：JVM 内存模型与垃圾回收机制深度解析">阅读全文 »</a>
+      <p class="post-summary">排查 JVM 内存问题，先区分线程私有区域和共享区域，再结合对象可达性、堆转储与 GC 日志，定位内存泄漏或频繁回收的原因。</p>
+      <a class="read-more" href="./jvm-memory-and-gc-tuning.html" aria-label="阅读全文：JVM 内存模型与垃圾回收机制深度解析">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="JVM|运行时数据区|堆内存|栈帧|技术导读" data-search="堆、栈、方法区到底是什么？一文带你搞懂 JVM 运行时数据区内存模型！ JVM 将堆与方法区留给线程共享，每个线程则拥有自己的程序计数器和栈。沿着一次方法调用，可以看清对象、局部变量和返回地址分别存放在哪里。 JVM 运行时数据区 堆内存 栈帧 技术导读">
-      <h2 class="post-title"><a href="./jvm-runtime-data-areas.html">堆、栈、方法区到底是什么？一文带你搞懂 JVM 运行时数据区内存模型！</a></h2>
+      <h4 class="post-title"><a href="./jvm-runtime-data-areas.html">堆、栈、方法区到底是什么？一文带你搞懂 JVM 运行时数据区内存模型！</a></h4>
       <div class="post-meta">
-        <time datetime="2024-11-25"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2024-11-25</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2024-11-25"><svg aria-hidden="true"><use href="#i-clock"/></svg>2024-11-25</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=%E8%BF%90%E8%A1%8C%E6%97%B6%E6%95%B0%E6%8D%AE%E5%8C%BA">运行时数据区</a> / <a href="./index.html?tag=%E5%A0%86%E5%86%85%E5%AD%98">堆内存</a> / <a href="./index.html?tag=%E6%A0%88%E5%B8%A7">栈帧</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：JVM 将堆与方法区留给线程共享，每个线程则拥有自己的程序计数器和栈。沿着一次方法调用，可以看清对象、局部变量和返回地址分别存放在哪里。</p>
-      <a class="read-more" href="./jvm-runtime-data-areas.html" aria-label="阅读全文：堆、栈、方法区到底是什么？一文带你搞懂 JVM 运行时数据区内存模型！">阅读全文 »</a>
+      <p class="post-summary">JVM 将堆与方法区留给线程共享，每个线程则拥有自己的程序计数器和栈。沿着一次方法调用，可以看清对象、局部变量和返回地址分别存放在哪里。</p>
+      <a class="read-more" href="./jvm-runtime-data-areas.html" aria-label="阅读全文：堆、栈、方法区到底是什么？一文带你搞懂 JVM 运行时数据区内存模型！">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="JVM|方法区|永久代|元空间|技术导读" data-search="方法区、永久代、元空间之间有什么关系 方法区是 JVM 规范中的逻辑区域。HotSpot 在 JDK 8 中用元空间取代永久代，把类元数据移到本地内存，也改变了容量限制与溢出诊断方式。 JVM 方法区 永久代 元空间 技术导读">
-      <h2 class="post-title"><a href="./jvm-method-area-metaspace.html">方法区、永久代、元空间之间有什么关系</a></h2>
+      <h4 class="post-title"><a href="./jvm-method-area-metaspace.html">方法区、永久代、元空间之间有什么关系</a></h4>
       <div class="post-meta">
-        <time datetime="2024-01-05"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2024-01-05</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2024-01-05"><svg aria-hidden="true"><use href="#i-clock"/></svg>2024-01-05</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=%E6%96%B9%E6%B3%95%E5%8C%BA">方法区</a> / <a href="./index.html?tag=%E6%B0%B8%E4%B9%85%E4%BB%A3">永久代</a> / <a href="./index.html?tag=%E5%85%83%E7%A9%BA%E9%97%B4">元空间</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：方法区是 JVM 规范中的逻辑区域。HotSpot 在 JDK 8 中用元空间取代永久代，把类元数据移到本地内存，也改变了容量限制与溢出诊断方式。</p>
-      <a class="read-more" href="./jvm-method-area-metaspace.html" aria-label="阅读全文：方法区、永久代、元空间之间有什么关系">阅读全文 »</a>
+      <p class="post-summary">方法区是 JVM 规范中的逻辑区域。HotSpot 在 JDK 8 中用元空间取代永久代，把类元数据移到本地内存，也改变了容量限制与溢出诊断方式。</p>
+      <a class="read-more" href="./jvm-method-area-metaspace.html" aria-label="阅读全文：方法区、永久代、元空间之间有什么关系">阅读全文 →</a>
     </li>
 <li class="post-row" data-post-row data-tags="Java|JVM|类加载器|双亲委派|技术导读" data-search="JAVA系列之类加载机制详解 类从字节码进入 JVM 后，要经历加载、连接和初始化。双亲委派决定谁先尝试加载一个类，自定义加载器则能隔离不同版本的依赖。 Java JVM 类加载器 双亲委派 技术导读">
-      <h2 class="post-title"><a href="./jvm-class-loading.html">JAVA系列之类加载机制详解</a></h2>
+      <h4 class="post-title"><a href="./jvm-class-loading.html">JAVA系列之类加载机制详解</a></h4>
       <div class="post-meta">
-        <time datetime="2022-11-15"><svg aria-hidden="true"><use href="#i-clock"/></svg>发表于 2022-11-15</time>
-        <a href="./category-jvm.html"><svg aria-hidden="true"><use href="#i-category"/></svg>JVM</a>
+        <time datetime="2022-11-15"><svg aria-hidden="true"><use href="#i-clock"/></svg>2022-11-15</time>
+        
         <span><svg aria-hidden="true"><use href="#i-tags"/></svg><a href="./index.html?tag=Java">Java</a> / <a href="./index.html?tag=JVM">JVM</a> / <a href="./index.html?tag=%E7%B1%BB%E5%8A%A0%E8%BD%BD%E5%99%A8">类加载器</a> / <a href="./index.html?tag=%E5%8F%8C%E4%BA%B2%E5%A7%94%E6%B4%BE">双亲委派</a> / <a href="./index.html?tag=%E6%8A%80%E6%9C%AF%E5%AF%BC%E8%AF%BB">技术导读</a></span>
       </div>
-      <p class="post-summary">摘要：类从字节码进入 JVM 后，要经历加载、连接和初始化。双亲委派决定谁先尝试加载一个类，自定义加载器则能隔离不同版本的依赖。</p>
-      <a class="read-more" href="./jvm-class-loading.html" aria-label="阅读全文：JAVA系列之类加载机制详解">阅读全文 »</a>
+      <p class="post-summary">类从字节码进入 JVM 后，要经历加载、连接和初始化。双亲委派决定谁先尝试加载一个类，自定义加载器则能隔离不同版本的依赖。</p>
+      <a class="read-more" href="./jvm-class-loading.html" aria-label="阅读全文：JAVA系列之类加载机制详解">阅读全文 →</a>
     </li></ol>
-<nav class="category-nav" aria-label="分类导航">
-  <a href="../index.html#group-java">← 文章分类</a>
-  <a class="all-posts" href="./index.html">全部文章 →</a>
-</nav></main>
+</section>
+<section class="related-interviews" id="related">
+  <h3><a href="./category-interview.html#topic-jvm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10h8m-8 4h5M3 17C-1 9 4 3 12 3c6 0 10 4 10 9 0 6-6 10-14 8l-5 2 1-4Z"/></svg>面试专题<span class="category-count">10</span></a></h3>
+  <ol class="interview-list"><li data-search="JVM 运行时数据区（memory-area） JVM 运行时数据区怎么划分？哪些线程私有、哪些共享？ Java JVM"><a href="./study-030-jvm.html" class="interview-link"><span>JVM 运行时数据区（memory-area）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="垃圾回收（jvm-garbage-collection） 堆分代结构是怎样的？对象分配和晋升有哪些规则？ Java JVM"><a href="./study-031-jvm.html" class="interview-link"><span>垃圾回收（jvm-garbage-collection）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="Class 文件结构（class-file-structure） Class 文件的整体结构是怎样的？ Java JVM"><a href="./study-032-jvm.html" class="interview-link"><span>Class 文件结构（class-file-structure）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="类加载过程（class-loading-process） 类的生命周期有哪几个阶段？ Java JVM"><a href="./study-033-jvm.html" class="interview-link"><span>类加载过程（class-loading-process）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="类加载器与双亲委派（classloader） 类加载器是什么？JDK 8 的层级是怎样的？ Java JVM"><a href="./study-034-jvm.html" class="interview-link"><span>类加载器与双亲委派（classloader）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="JVM 面试复习框架（jvm-interview-questions） 复习 JVM 应该抓住哪五个模块？ Java JVM"><a href="./study-035-jvm.html" class="interview-link"><span>JVM 面试复习框架（jvm-interview-questions）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="JDK 监控与诊断工具（jdk-monitoring-and-troubleshooting-tools） jps、jstat、jinfo 分别适合查什么？ Java JVM"><a href="./study-036-jvm.html" class="interview-link"><span>JDK 监控与诊断工具（jdk-monitoring-and-troubleshooting-tools）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="JVM 参数（jvm-parameters-intro） -Xms、-Xmx、-Xmn、-Xss 分别控制什么？为什么服务端常把 Xms 和 Xmx 设为相同值？ Java JVM"><a href="./study-037-jvm.html" class="interview-link"><span>JVM 参数（jvm-parameters-intro）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="线上问题排查（jvm-in-action） 收到告警后先确认什么？什么情况下先止血、什么情况下先留证？ Java JVM"><a href="./study-038-jvm.html" class="interview-link"><span>线上问题排查（jvm-in-action）</span><time datetime="2026-12-22">2026-12-22</time></a></li>
+<li data-search="2. 堆没有打满，进程为什么仍被杀？ 容器内 Java 进程 RSS 持续上升，-Xmx 固定且堆使用稳定，最后容器 OOMKilled。你会怎样验证原因？ 面试自测 JVM"><a href="./study-231-jvm.html" class="interview-link"><span>2. 堆没有打满，进程为什么仍被杀？</span><time datetime="2026-12-22">2026-12-22</time></a></li></ol>
+</section>
+  <p class="empty" role="status" data-category-empty hidden>没有找到匹配的内容</p>
+  <nav class="category-nav" aria-label="分类导航">
+    <a href="../index.html#group-java">← 文章分类</a>
+    <a class="all-posts" href="./index.html">全部文章 →</a>
+  </nav>
+</div></main>
   <footer class="site-footer">
     <span>© 2026 Hello fanyq</span>
     <a href="https://github.com/fanyongqing7/hello-fanyq">GitHub</a>

@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,8 +81,8 @@
       <h1>MySQL 基础与字段类型</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1797 字</span>
-        <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 5 分钟</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1547 字</span>
+        <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 4 分钟</span>
       </p>
       <div class="post-tags">
         <span class="tag tag-category"><a href="./category-growth.html">个人成长</a> <span aria-hidden="true">›</span> <a href="./category-interview.html">面试</a></span>
@@ -98,7 +96,7 @@
   <article class="post">
     <div class="post-body"><h2 id="q-645">MySQL 为什么这么流行？面试官想听到哪些层面？</h2>
 
-<p><strong>解答：</strong>可以从<strong>生态、功能和运维</strong>三个层面回答。生态与成本上它是开源免费的，任何公司和个人都能免费使用，并在 GPL 许可下按需修改，极大降低了门槛与初期成本，形成了庞大的社区与工具链；功能上它提供事务（InnoDB 是唯一的事务性存储引擎）、行级锁、MVCC、丰富的索引类型与主从复制；运维上它成熟稳定、资料丰富、默认端口 3306 部署简单，配合成熟的监控与备份生态，DBA 与开发都容易上手。注意区分定位：MySQL 是关系型数据库，主要用途是持久化存储系统数据，如用户信息。</p>
+<p><strong>解答：</strong>MySQL 是关系型数据库系统。Java 项目常看重驱动和工具生态、InnoDB 的事务与行级锁、索引、复制和备份恢复能力。MySQL 按表选择存储引擎，事务能力要看实际引擎。选型还需结合团队运维经验、查询负载和恢复目标。</p>
 
 <p><strong>追问：</strong>与 PostgreSQL 相比，MySQL 的短板在哪？</p>
 
@@ -114,7 +112,7 @@
 
 <h2 id="q-647">CHAR 和 VARCHAR 有什么区别？VARCHAR(100) 和 VARCHAR(10) 呢？</h2>
 
-<p><strong>解答：</strong><code>CHAR</code> 是定长字符串，存储时会在右边填充空格以达到指定长度、检索时去掉空格；<code>VARCHAR</code> 是变长字符串，存储时用 1 或 2 个额外字节记录长度，检索时不需要额外处理。因此 CHAR 适合长度较短或长度相近的值（Bcrypt/MD5 加密后的密码、身份证号），VARCHAR 适合长度不确定或差异较大的值（昵称、文章标题）；<code>CHAR(M)</code>、<code>VARCHAR(M)</code> 的 M 都是<strong>字符数</strong>上限，字母、数字、中文每个都只算一个字符。<code>VARCHAR(100)</code> 与 <code>VARCHAR(10)</code> 存同样的字符串占用<strong>磁盘空间相同</strong>，但 VARCHAR(100) 会消耗更多<strong>内存</strong>：内存中通常按定义长度分配固定大小内存块，排序时按 100 的长度进行，因此不要盲目放大。</p>
+<p><strong>解答：</strong>CHAR 声明固定字符长度，写入时补空格，读取时通常移除尾空格。VARCHAR 以变长方式保存。括号里是字符数，长度前缀按最大可能字节数占 1 或 2 字节。以 utf8mb4 为例，VARCHAR(10) 最多 40 字节，VARCHAR(100) 最多 400 字节，按类型规则长度前缀分别为 1、2 字节。实际行格式和排序内存还要分别分析。参见<a href="https://dev.mysql.com/doc/refman/8.4/en/char.html">字符类型规则</a>。</p>
 
 <p><strong>追问：</strong>为什么 VARCHAR 的排序会按定义长度而不是实际长度消耗内存？</p>
 
@@ -130,7 +128,7 @@
 
 <h2 id="q-649">DATETIME 和 TIMESTAMP 有什么区别？如何选择？</h2>
 
-<p><strong>解答：</strong>核心区别是<strong>时区语义与存储空间</strong>：DATETIME 不存时区信息，占 8 个字节，范围是 &#39;1000-01-01 00:00:00.000000&#39; 到 &#39;9999-12-31 23:59:59.999999&#39;；TIMESTAMP 与时区相关（写入按会话时区转换、读取再转换回来），只占 4 个字节，但范围小，为 &#39;1970-01-01 00:00:01&#39; UTC 到 &#39;2038-01-19 03:14:07&#39; UTC，存在 2038 问题。选择建议：需要跨时区正确展示、且业务时间落在 1970—2038 之间时用 TIMESTAMP；需要更大时间范围或存储&quot;不带时区的本地时间&quot;（如生日、账单日期）用 DATETIME。</p>
+<p><strong>解答：</strong>DATETIME 保存日历值，范围覆盖 1000 至 9999 年。TIMESTAMP 按会话时区与 UTC 互转，常规范围从 1970 年至 2038 年。MySQL 8.4 无小数秒时分别需要 5、4 字节，按小数秒精度另加 0–3 字节。选择时先明确事件时间、当地日历时间和未来日期范围。参见<a href="./study-115-mysql.html#q-723">时间字段选型</a>。</p>
 
 <p><strong>追问：</strong>数据库时区参数变化后，已存的 TIMESTAMP 值显示会变吗？</p>
 

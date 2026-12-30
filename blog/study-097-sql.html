@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,7 +81,7 @@
       <h1>SQL 语法速查</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1583 字</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1451 字</span>
         <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 4 分钟</span>
       </p>
       <div class="post-tags">
@@ -98,7 +96,7 @@
   <article class="post">
     <div class="post-body"><h2 id="q-624">SQL 语句的书写有哪些&quot;考试级&quot;细节？</h2>
 
-<p><strong>解答：</strong>SQL 语句本身不区分大小写（<code>SELECT</code>/<code>select</code>/<code>Select</code> 等价），但数据库表名、列名和值是否区分取决于具体 DBMS 与配置；多条语句必须用分号分隔；解析时所有空格都被忽略，所以语句可写一行或多行。SQL 标准由 ANSI 标准委员会管理（ANSI SQL），各 DBMS 有自己实现（PL/SQL、Transact-SQL）。语法结构上由子句、表达式、谓词构成，其中谓词涉及 SQL 的三值逻辑（true/false/unknown）。</p>
+<p><strong>解答：</strong>关键字通常不区分大小写，标识符与字符串比较还取决于平台、配置和排序规则。空白可以分隔词法单元，字符串中的空格是数据。分号是许多客户端默认的语句分隔符，驱动是否允许一次提交多条语句取决于配置。复习时重点检查三值逻辑、连接后的行数和排序是否稳定。</p>
 
 <p><strong>追问：</strong>三值逻辑中 NULL 参与比较会带来什么坑？</p>
 
@@ -122,7 +120,7 @@
 
 <h2 id="q-627">SQL 中连接（JOIN）的本质是什么？各种 JOIN 有何区别？</h2>
 
-<p><strong>解答：</strong>JOIN 用于把两个或多个表联合查询，需要在每个表中选择一个字段并比较其值，值相同的两条记录合并为一条；本质是把不同表的记录合并成一张<strong>临时表</strong>，仅存在于本次查询期间。连接条件通常是等值 <code>table1.col1 = table2.col2</code>，也可用 &gt;、&lt;、&lt;&gt;、between、like 等；只写 <code>JOIN</code> 默认就是 <code>INNER JOIN</code>（两表都有满足条件的记录才返回），<code>LEFT JOIN</code> 返回左表全部行、右表无匹配补 NULL，<code>RIGHT JOIN</code> 反之；用 <code>WHERE</code> 实现等值关联的写法称为<strong>隐式内连接</strong>。另外当两张表关联字段同名时可以用 <code>JOIN ... USING(col)</code> 简化。</p>
+<p><strong>解答：</strong>JOIN 按连接条件组合两侧的行，一对多会生成多行结果。逻辑上的中间结果不要求一定创建物理临时表。INNER JOIN 只保留匹配组合，LEFT JOIN 还保留未匹配的左行并将右侧列补为 NULL，RIGHT JOIN 方向相反。条件可以是等值或范围，CROSS JOIN 不指定条件时得到笛卡尔积。可用<a href="./mysql-01-basics.html#join">三名用户的订单数</a>检验。</p>
 
 <p><strong>追问：</strong>ON 与 WHERE 在 LEFT JOIN 中的语义差别是什么？</p>
 
@@ -138,7 +136,7 @@
 
 <h2 id="q-629">MySQL 的事务是自动提交的吗？视图有什么限制？</h2>
 
-<p><strong>解答：</strong>MySQL 默认是<strong>隐式提交</strong>：每执行一条语句就把它当成一个事务提交；出现 <code>START TRANSACTION</code> 会关闭隐式提交，<code>COMMIT</code> 或 <code>ROLLBACK</code> 后事务关闭并恢复隐式提交。也可以用 <code>set autocommit=0</code> 取消自动提交，直到 <code>set autocommit=1</code> 才提交，且 autocommit 是针对每个连接而不是整个服务器的。事务中不能回退 <code>SELECT</code>，也不能回退 <code>CREATE</code>、<code>DROP</code> 这类 DDL。视图是基于 SQL 语句结果集的虚拟表，本身不包含数据，因此<strong>不能对视图做索引操作</strong>，对视图的操作与普通表一样。</p>
+<p><strong>解答：</strong>默认 <code>autocommit=1</code> 时，事务外独立执行的成功 DML 会自动提交。显式 START TRANSACTION 后可以执行多条语句，再 COMMIT 或 ROLLBACK。设置会话 <code>autocommit=0</code> 后仍能显式提交和回滚。部分 DDL 导致隐式提交，详见<a href="./mysql-05-transactions.html#boundaries">事务边界</a>。普通视图保存查询定义，不能在视图本身建索引，是否可更新取决于定义。</p>
 
 <p><strong>追问：</strong>视图在权限控制和简化复杂查询上分别怎么用？</p>
 

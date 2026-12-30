@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,8 +81,8 @@
       <h1>MySQL 索引详解</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>3135 字</span>
-        <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 8 分钟</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>2686 字</span>
+        <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 7 分钟</span>
       </p>
       <div class="post-tags">
         <span class="tag tag-category"><a href="./category-growth.html">个人成长</a> <span aria-hidden="true">›</span> <a href="./category-interview.html">面试</a></span>
@@ -98,7 +96,7 @@
   <article class="post">
     <div class="post-body"><h2 id="q-658">索引有哪些优点和缺点？</h2>
 
-<p><strong>解答：</strong>优点有三——<strong>加快检索</strong>（主要目的，通过大幅减少需要扫描的数据量直接定位记录、减少磁盘 I/O）、<strong>保证唯一性</strong>（唯一索引确保某列或列组合值唯一，主键本身就是唯一索引）、<strong>加速排序与分组</strong>（ORDER BY / GROUP BY 涉及的列有索引时可直接利用索引已排好序的特性，避免额外排序）。缺点是索引本身要占用磁盘空间（每个索引都是一颗 B+ 树），并且会<strong>降低插入和更新的效率</strong>（写数据时要同步维护所有索引），索引过多还会增加优化器评估成本、生成执行计划更慢，某些情况下甚至降低查询效率。</p>
+<p><strong>解答：</strong>优点有三——<strong>加快检索</strong>（主要目的，通过大幅减少需要扫描的数据量直接定位记录、减少磁盘 I/O）、<strong>保证唯一性</strong>（唯一索引确保某列或列组合值唯一，主键本身就是唯一索引）、<strong>加速排序与分组</strong>（访问路径和所需顺序匹配时可利用索引顺序，避免额外排序）。缺点是索引本身要占用磁盘空间（例如普通 InnoDB 二级索引各有一棵 B+ 树），并且会<strong>降低插入和更新的效率</strong>（写数据时要维护受影响的索引），索引过多还会增加优化器评估成本、生成执行计划更慢，某些情况下甚至降低查询效率。</p>
 
 <p><strong>追问：</strong>为什么说索引多了反而可能让查询变慢？</p>
 
@@ -106,7 +104,7 @@
 
 <h2 id="q-659">MySQL 索引的底层数据结构是怎么选型的？为什么淘汰了 BST、AVL 和红黑树？</h2>
 
-<p><strong>解答：</strong>主流选型是 <strong>B+ 树</strong>，MyISAM 与 InnoDB 都使用它；哈希索引适合等值查询、RTree 一般只用在地理数据类型且效率较低（范围查找常被 Elasticsearch 这类搜索引擎替代）。淘汰过程体现了&quot;<strong>优先减少磁盘 I/O 次数</strong>&quot;这一原则：哈希表接近 O(1) 但存在哈希冲突（常用链地址法解决，JDK 1.8 的 HashMap 还在链表过长时引入红黑树），且无法支持范围查询与排序；二叉查找树会退化成链表；AVL 树要求任何节点左右子树高度差不超过 1，靠 LL/RR/LR/RL 四种旋转保持平衡，频繁旋转带来较大计算开销，更致命的是<strong>每个节点只存一个数据</strong>，一次磁盘 I/O 只能读一个节点，查询跨多节点就要多次 I/O；红黑树同样是自平衡二叉树，节点容量依旧很小，树高偏大，也不适合磁盘。B 树/B+ 树是多路平衡查找树（B 是 Balanced 的意思），一个节点能放大量键，树矮、I/O 少，因此成为磁盘索引的标准结构。</p>
+<p><strong>解答：</strong>InnoDB 普通索引采用<strong>B+ 树</strong>。选型关键在于一次访问一页能排除多少候选项。普通二叉搜索树可能退化为长链，AVL 和红黑树能控制高度，但每个节点只有两路分支。若按多路树组织，一页可容纳大量导航键和子页号，相同数据量通常只需很少的层数。实际 I/O 取决于页布局和缓存命中，不能按一个节点一次磁盘读换算。哈希适合等值查找，缺少范围和排序所需的键序。空间索引另有适合多维搜索的 R 树。可对照<a href="./mysql-04-indexes.html#height">三层树的容量估算</a>。</p>
 
 <p><strong>追问：</strong>B 树和 B+ 树的本质差异是什么？</p>
 
@@ -114,7 +112,7 @@
 
 <h2 id="q-660">InnoDB 中没有显式指定主键会怎样？主键索引有什么特点？</h2>
 
-<p><strong>解答：</strong>主键索引就是主键列使用的索引：一张表只能有一个主键，主键不能为 NULL、不能重复，保证唯一标识每一行。在 InnoDB 中，如果没有显式指定主键，InnoDB 会<strong>先检查表中是否有&quot;唯一索引且不允许 NULL&quot;的字段</strong>，有就选它作为默认主键；否则 InnoDB 会自动创建一个 <strong>6 字节的自增主键</strong>。这也解释了为什么规范建议每张 InnoDB 表都显式定义主键：隐藏主键不可控，且二级索引都要存主键值，主键过长会连带放大所有二级索引。</p>
+<p><strong>解答：</strong>主键可以由多列组成，要求唯一且非空，一张表只能有一个主键。MySQL 8.4 若启用 <code>sql_generate_invisible_primary_key</code>，服务器可在建表时补上不可见主键，默认关闭。对于实际没有主键的表，InnoDB 选择<strong>第一个合适的、所有键列均声明为 NOT NULL 的唯一索引</strong>作为聚簇索引。仍找不到时，用内部 6 字节行 ID 建立 <code>GEN_CLUST_INDEX</code>。这个隐藏行 ID 无法像显式自增主键一样用 SQL 引用。显式选择短而稳定的主键，也能减少二级索引携带聚簇键的开销。</p>
 
 <p><strong>追问：</strong>为什么建议用自增 BIGINT 而不是 UUID 做主键？</p>
 
@@ -122,7 +120,7 @@
 
 <h2 id="q-661">什么是二级索引？唯一索引、普通索引、前缀索引有什么区别？</h2>
 
-<p><strong>解答：</strong>二级索引（Secondary Index，也叫辅助索引/非主键索引）的叶子节点存储的是<strong>主键的值</strong>，因此通过二级索引只能定位主键位置，需要时再回表取整行。索引类型包括：唯一索引（Unique Key），它同时是一种约束，属性列不能重复但<strong>允许为 NULL</strong>，一张表可以有多个唯一索引，建立目的大多是为了保证数据唯一性而不是查询效率；普通索引（如 <code>idx_duration</code>）；前缀索引，只对字符串的前 N 个字符建索引，占用空间更小；以及主键索引。BTree 索引是 MySQL 默认和最常用的类型，只有叶子节点存 value，非叶子节点只有指针和 key。</p>
+<p><strong>解答：</strong>InnoDB 中，聚簇索引之外的二级索引在叶记录中保存<strong>索引列和定位整行所需的聚簇键值</strong>，查询需要其他列时再回表。唯一索引约束键值组合的唯一性，若允许 NULL，含 NULL 的键可重复。普通索引允许重复。字符串前缀索引只存列值的前一段，能节省空间，但可能增加候选行数。唯一前缀索引约束的是前缀的唯一性，可能拒绝完整值不同的记录。</p>
 
 <p><strong>追问：</strong>前缀索引的选择性怎么评估？</p>
 
@@ -130,7 +128,7 @@
 
 <h2 id="q-662">聚簇索引和非聚簇索引有什么区别？</h2>
 
-<p><strong>解答：</strong>聚簇索引（Clustered Index）是索引结构和数据一起存放的索引，<strong>不是一种单独的索引类型</strong>，InnoDB 的主键索引就属于聚簇索引：<code>.ibd</code> 文件同时包含该表的索引和数据，B+ 树的非叶子节点存索引，叶子节点存索引和对应数据。优点是查询速度非常快（定位到索引节点就相当于定位到数据，比非聚簇少一次读取数据的 I/O），且对主键的排序查找和范围查找优化很好；缺点是更新代价较大（叶子节点存数据，移动数据的成本高）、插入速度依赖主键顺序，也依赖有序的数据。非聚簇索引是索引和数据分开存放的索引，二级索引属于非聚簇索引；MySQL 的 MyISAM 无论主键还是非主键用的都是非聚簇索引（叶子节点存的是数据指针），MyISAM 的主键索引也需要回表。</p>
+<p><strong>解答：</strong>聚簇描述整行数据按哪棵索引组织。InnoDB 一张表只有一个聚簇索引，通常是主键索引，叶记录保存行数据，长列可指向页外。二级索引保存自身键列和聚簇键，取缺失列时再查聚簇树。两种索引可以同在一个 <code>.ibd</code> 文件中。少一次树查找能省多少磁盘读取取决于缓存。改动聚簇键会影响记录位置和相关二级索引。MyISAM 的索引使用数据记录地址定位行，不采用 InnoDB 的聚簇布局。</p>
 
 <p><strong>追问：</strong>聚簇索引为什么会导致&quot;页分裂&quot;？</p>
 
@@ -138,7 +136,7 @@
 
 <h2 id="q-663">什么是覆盖索引？回表能不能避免？</h2>
 
-<p><strong>解答：</strong>如果一个索引包含（覆盖）了查询需要的所有字段的值，就称为<strong>覆盖索引</strong>，此时直接从索引返回数据、无需回表。回表的由来是：InnoDB 中非主键索引的叶子节点只存主键值，用它查询时要先找到主键，再用主键索引定位并检索完整行数据。所以覆盖索引不一定要求是主键索引：查询主键时主键索引本身就是覆盖索引；普通索引的 key 是 name、查询也只查 name 时也无需回表。反过来说，<strong>非聚簇索引不一定回表</strong>——只要查询的字段全部包含在索引里，就不会回表；但如果 SELECT 的字段不在索引中，就必须回表。这也是&quot;避免 SELECT *&quot;的实际价值：它会破坏覆盖索引条件并带来多余的网络传输与数据处理。</p>
+<p><strong>解答：</strong>当某条查询所需的筛选、排序和返回列都可以从一个索引取得时，这个索引对该查询具有<strong>覆盖</strong>能力。假设 <code>id</code> 为主键，二级索引 <code>(name)</code> 的叶记录包含 name 和 id，按姓名查这两列通常可避免回表。再取未包含的地址列，走这条二级索引就需要按 id 查聚簇树。二级记录带删除标记或所在页有较新事务的修改时，InnoDB 为判断可见性仍可能访问聚簇记录。对照<a href="./mysql-04-indexes.html#covering">两条查询的计划</a>。</p>
 
 <p><strong>追问：</strong>如何用 EXPLAIN 判断一条 SQL 是否用上了覆盖索引？</p>
 
@@ -146,23 +144,23 @@
 
 <h2 id="q-664">联合索引的最左前缀原则是什么？范围查询为什么会中断匹配？</h2>
 
-<p><strong>解答：</strong>联合索引是使用表中多个字段创建的索引，最左前缀匹配原则指 MySQL 按索引字段顺序从左到右依次匹配查询条件：查询条件与最左侧字段匹配上才能使用索引，并一直向右匹配，<strong>直到遇到范围查询（&gt;、&lt;）为止</strong>；而 <code>&gt;=</code>、<code>&lt;=</code>、<code>BETWEEN</code> 以及前缀匹配 <code>LIKE &#39;abc%&#39;</code> 这类&quot;范围&quot;不会停止匹配。例如联合索引 <code>(column1, column2, column3)</code> 等价于同时拥有 <code>(column1)</code>、<code>(column1, column2)</code>、<code>(column1, column2, column3)</code> 三个前缀索引能力，这些列的组合查询都能走索引而不全表扫描。设计建议是把<strong>区分度高的字段放在最左边</strong>以过滤更多数据；也可以通过调整字段顺序让更多高频 SQL 命中索引。</p>
+<p><strong>解答：</strong><code>(a,b,c)</code> 先按 a 排序，同一 a 中按 b 排序，再在相同 a、b 内按 c 排序。常规连续范围定位可沿最左的等值前缀向右延伸，与 WHERE 的书写顺序无关。遇到 <code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code>、BETWEEN 或前缀 LIKE 等范围条件后，后续列通常无法再像等值前缀那样收紧整个扫描区间。它们仍可能用于过滤、覆盖或满足部分排序需求。设计列顺序还要看常用条件组合和排序。参见<a href="./mysql-04-indexes.html#left-prefix">订单样本推演</a>。</p>
 
 <p><strong>追问：</strong><code>(a,b,c)</code> 上 <code>WHERE b = ? AND c = ?</code> 能不能走索引？</p>
 
-<p><strong>追问解答：</strong>缺少前导 a 时通常无法像 <code>a=?</code> 那样定位连续索引范围；MySQL 某些版本/成本条件下可能选择索引扫描、skip scan 或 Index Merge，但不保证高效。看 EXPLAIN 的 key、access type、rows 与实际耗时；高频查询应考虑单独 <code>(b,c)</code> 索引，而不是机械相信“完全不能用”。</p>
+<p><strong>追问解答：</strong>只给 b、c 等值条件时，缺少前导 a，无法按这棵树的普通最左前缀定位。若覆盖查询，优化器可能选择全索引扫描。跳跃扫描另有后续范围条件等限制，不能仅凭缺少 a 就推断会用。Index Merge 则要有可合并的多个范围扫描。高频查询可比较增加 <code>(b,c)</code> 前后的计划与写入成本。</p>
 
 <h2 id="q-665">什么是索引下推（ICP）？它解决什么问题？</h2>
 
-<p><strong>解答：</strong>索引下推（Index Condition Pushdown，ICP）是 MySQL 5.6 引入的优化：允许存储引擎在<strong>索引遍历过程中就执行 WHERE 中的部分判断条件</strong>，直接过滤掉不满足条件的记录，从而减少回表次数。举例：表 <code>user</code> 有 <code>id</code>、<code>username</code>、<code>zipcode</code>、<code>birthdate</code> 并建了联合索引 <code>(zipcode, birthdate)</code>，查询 <code>zipcode = &#39;431200&#39; AND MONTH(birthdate) = 3</code>；没有 ICP 时只能先用 zipcode 定位，再对每条记录回表取完整数据后才能判断月份；有了 ICP，引擎在索引遍历时就判断 <code>MONTH(birthdate) = 3</code>，只有都满足的记录才返回，回表次数显著减少。注意确认 <code>EXPLAIN</code> 的 Extra 中是否出现 <code>Using index condition</code>（即 ICP 生效的标志）。</p>
+<p><strong>解答：</strong>索引下推（Index Condition Pushdown，ICP）是 MySQL 5.6 引入的优化：允许存储引擎在<strong>索引遍历过程中就执行 WHERE 中的部分判断条件</strong>，直接过滤掉不满足条件的记录，从而减少回表次数。举例：表 <code>user</code> 有 <code>id</code>、<code>username</code>、<code>zipcode</code>、<code>birthdate</code> 并建了联合索引 <code>(zipcode, birthdate)</code>，需要返回索引外的 username，查询条件为 <code>zipcode = &#39;431200&#39; AND MONTH(birthdate) = 3</code>；若按该索引访问且没有 ICP，通常先用 zipcode 定位，再对每条记录回表取完整数据后才能判断月份；有了 ICP，引擎在索引遍历时就判断 <code>MONTH(birthdate) = 3</code>，只有都满足的记录才返回，回表次数显著减少。注意确认 <code>EXPLAIN</code> 的 Extra 中是否出现 <code>Using index condition</code>（即 ICP 生效的标志）。</p>
 
 <p><strong>追问：</strong>索引下推和覆盖索引的区别是什么？</p>
 
-<p><strong>追问解答：</strong>索引条件下推 ICP 在存储引擎遍历二级索引时先用索引中的字段过滤，再决定是否回表，减少回表次数；覆盖索引则 SELECT 所需字段都在索引中，根本无需回表。EXPLAIN 的 <code>Using index condition</code> 与 <code>Using index</code> 分别提示两类优化，可同时受查询形状影响。</p>
+<p><strong>追问解答：</strong>索引条件下推 ICP 在存储引擎遍历二级索引时先用索引中的字段过滤，再决定是否回表，减少回表次数；覆盖表示查询所需的列都在索引中，通常可以避免为取列而回表。EXPLAIN 的 <code>Using index condition</code> 与 <code>Using index</code> 分别提示两类优化，可同时受查询形状影响。</p>
 
 <h2 id="q-666">日常使用索引有哪些实用建议？</h2>
 
-<p><strong>解答：</strong>一是选字段：优先给&quot;不为 NULL、被频繁查询、常作为 WHERE 条件、频繁需要排序&quot;的字段建索引，索引字段应尽量非 NULL。二是控制数量：建议单张表索引不超过 5 个，索引不是越多越好。三是优先联合索引而不是多列单索引，可节约磁盘空间并减少写维护成本；同时避免冗余索引——能命中 <code>(a,b)</code> 的查询必然能命中 <code>(a)</code>，那么 <code>(a)</code> 就是冗余索引，大多数情况应扩展已有索引而不是新建。四是字符串字段考虑前缀索引替代普通索引；五是删除长期未使用的索引（MySQL 5.7 可查 <code>sys</code> 库的 <code>schema_unused_indexes</code> 视图）；六是频繁更新的字段要慎重建索引。最后用 <code>EXPLAIN</code> 验证语句是否真的走了索引。</p>
+<p><strong>解答：</strong>从真实的 WHERE、JOIN、ORDER BY 及唯一性约束出发，按访问频率与数据分布选择列顺序。<code>(a,b)</code> 通常也能按 a 定位，但较窄的 <code>(a)</code> 可能有成本优势，若它保证 a 唯一，普通联合索引更无法替代。索引数量应结合写入成本、空间和查询收益决定。评估前缀索引时核对选择性与覆盖需求，频繁更新的列还要测写入开销。<code>sys.schema_unused_indexes</code> 只反映观测期间的使用情况。删除前核对低频任务、约束和依赖，必要时先在可控环境用不可见索引验证。</p>
 
 <p><strong>追问：</strong>前缀索引会不会影响覆盖索引能力？</p>
 

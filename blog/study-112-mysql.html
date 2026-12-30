@@ -49,7 +49,6 @@
     <symbol id="i-category" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
     <symbol id="i-tags" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-read" viewBox="0 0 24 24"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </svg>
   <!-- 原生弹出层负责菜单开合、点击外部关闭和 Escape 键，无脚本仍可访问导航链接。 -->
@@ -65,13 +64,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18 M6 6l12 12"/></svg>
       </button>
       <a class="brand" href="../index.html">Hello fanyq</a>
-      <p>272 篇文章 · 8 个一级分类 · 38 个二级分类</p>
       <!-- 将关键词交给文章归档页，搜索范围始终覆盖全部已发布的文章。 -->
       <form class="menu-search" action="../blog/index.html" role="search">
         <input type="search" name="q" aria-label="搜索全部文章" placeholder="搜索文章…" required>
         <button aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
       </form>
-      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a><a href="../feed.xml"><svg aria-hidden="true"><use href="#i-rss"/></svg>订阅 RSS</a></div>
+      <div class="site-nav"><a href="../index.html"><svg aria-hidden="true"><use href="#i-home"/></svg>首页</a><a href="../blog/index.html" aria-current="page"><svg aria-hidden="true"><use href="#i-blog"/></svg>全部文章</a><a href="../index.html#categories"><svg aria-hidden="true"><use href="#i-category"/></svg>文章分类</a><a href="../blog/tags.html"><svg aria-hidden="true"><use href="#i-tags"/></svg>标签</a></div>
     </nav>
     <!-- 脚本接管后才展示开关，夜间模式的选中状态和配色始终一致。 -->
     <button class="theme-switch" role="switch" aria-label="夜间模式" aria-checked="false" hidden>
@@ -83,8 +81,8 @@
       <h1>MySQL 高性能设计规范</h1>
       <p class="post-info">
         <time datetime="2026-12-22"><svg aria-hidden="true"><use href="#i-clock"/></svg>2026年12月22日</time>
-        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>2378 字</span>
-        <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 6 分钟</span>
+        <span><svg aria-hidden="true"><use href="#i-blog"/></svg>1589 字</span>
+        <span><svg aria-hidden="true"><use href="#i-read"/></svg>约 4 分钟</span>
       </p>
       <div class="post-tags">
         <span class="tag tag-category"><a href="./category-growth.html">个人成长</a> <span aria-hidden="true">›</span> <a href="./category-interview.html">面试</a></span>
@@ -98,7 +96,7 @@
   <article class="post">
     <div class="post-body"><h2 id="q-707">建表时有哪些基本设计规范必须遵守？</h2>
 
-<p><strong>解答：</strong>一是存储引擎：无特殊要求时所有表必须用 InnoDB（支持事务、行级锁、更好的恢复性与高并发性能），MySQL 5.6 以后默认也是 InnoDB。二是字符集：库和表统一使用 UTF8 以避免字符集转换产生乱码，且不同字符集比较前需要转换会造成索引失效；有 emoji 需求必须用 utf8mb4。三是可维护性：所有表和字段都要用 comment 添加注释，从开始就维护数据字典；所有数据库对象名用小写字母加下划线、不使用保留关键字、见名识义且不超过 32 个字符。四是数据量控制：单表建议控制在 <strong>500 万以内</strong>（这不是 MySQL 的限制，而是过大后改表结构、备份、恢复都会很痛苦），可通过历史数据归档或分库分表控制。</p>
+<p><strong>解答：</strong>先明确业务键、约束、数据保留期限和访问路径。普通事务表可用 InnoDB，连接和表使用适合业务的 utf8mb4 字符集，并约定排序规则。用明确字段名、注释与单位记录业务含义。容量评估要同时看行宽、索引、增长、备份和恢复窗口，不能单靠行数决定拆分。</p>
 
 <p><strong>追问：</strong>500 万这个数字和机器配置、行的宽度是什么关系？</p>
 
@@ -114,15 +112,15 @@
 
 <h2 id="q-709">字段类型设计有哪些硬性建议？</h2>
 
-<p><strong>解答：</strong>优先选择符合存储需要的最小数据类型，字节越小占用越少、性能越好（例如 IP 可转成整型存储，数字连续、占用更小）。避免 TEXT/BLOB：最常见的 TEXT 可存 64k 数据，但 MySQL 内存临时表不支持这类大数据类型，含这类字段的排序等操作只能用磁盘临时表，还会二次查询使性能变差；如果一定要用，建议把 BLOB/TEXT 列分离到单独的扩展表，查询时不要 <code>SELECT *</code>、不需要时不要查该列。避免 ENUM（改值要 ALTER、ORDER BY 效率低、不建议用数值做枚举值）。尽可能把所有列定义为 NOT NULL（索引 NULL 列需要额外空间，比较和计算也要特殊处理）。<strong>一定不要用字符串存储日期</strong>。金额类数据必须用 <code>DECIMAL</code>（精准浮点，计算不丢精度，每 4 个字节可存 9 位数字、小数点占 1 个字节，还能存比 bigint 更大的整数）。单表字段不要过多，必要时拆表并增加中间表关联。</p>
+<p><strong>解答：</strong>字段先满足业务范围和精度，再评估宽度。金额可用 DECIMAL 定点数或约定最小单位的整数，日期按时间语义选择类型。必填项加 NOT NULL，未知值保留清晰语义。大字段按读写频率决定是否拆分。MySQL 8.4 默认的内存内部临时表引擎 TempTable 支持大对象，不能从含 TEXT 或 BLOB 直接推断必然落盘。参见<a href="https://dev.mysql.com/doc/refman/8.4/en/internal-temporary-tables.html">内部临时表规则</a>。</p>
 
 <p><strong>追问：</strong>DECIMAL 的存储成本比 BIGINT 高多少？</p>
 
-<p><strong>追问解答：</strong>不能给一个固定倍数，DECIMAL(p,s) 的存储随精度按每 9 位约 4 字节分组计算，BIGINT 固定 8 字节；例如 DECIMAL(18,2) 的实际字节数需按整数位与小数位分组算，可能接近或超过 8。选型还看可表达范围、币种小数位、计算与索引成本，不能只按字段字节数决定。</p>
+<p><strong>追问解答：</strong>BIGINT 固定 8 字节。DECIMAL(p,s) 对整数和小数部分分别分组，每 9 位用 4 字节，剩余位数按表折算。例如 DECIMAL(18,2) 有 16 位整数，9 位加 7 位用 4+4 字节，2 位小数再用 1 字节，合计 9 字节。两者的范围、单位和小数语义也不同。参见<a href="https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html">存储开销</a>。</p>
 
 <h2 id="q-710">索引设计规范的核心条目有哪些？</h2>
 
-<p><strong>解答：</strong>数量上建议单张表索引不超过 <strong>5 个</strong>，索引越多写越慢、优化器评估执行计划的成本也越高；禁止使用全文索引（不适用 OLTP）；禁止给每一列都单独建索引（5.6 之前一个 SQL 只能用一张表的一个索引，5.6 后的合并索引优化仍不如一个联合索引）。每个 InnoDB 表必须有主键——InnoDB 是<strong>索引组织表</strong>，数据存储的逻辑顺序与索引顺序相同、按主键顺序组织表，因此不要用更新频繁的列做主键、不建议多列主键。索引列建议选出现在 WHERE 中的列、包含在 ORDER BY/GROUP BY/DISTINCT 中的字段，且通常把这些字段做成联合索引效果更好。联合索引列顺序最重要原则是<strong>区分度最高的列放最左侧</strong>（区分度 = <code>count(distinct col) / count(*)</code>），其次把最频繁使用的列放左侧以契合最左前缀。还要避免重复索引（primary key(id)、index(id)、unique index(id)）与冗余索引（<code>(a,b,c)</code> 与 <code>(a,b)</code>、<code>(a)</code>），频繁查询优先用覆盖索引，外键约束尽量避免、但关联键上一定要建索引。</p>
+<p><strong>解答：</strong>优先使用窄、稳定、唯一的聚簇键。针对高频查询结合等值条件、范围、排序、覆盖与数据分布设计联合索引。较短的前缀索引可能和较长索引用途重叠，删除前核对唯一性、宽度、排序、外键依赖和真实负载。索引数量用读取收益和写入成本衡量。参见<a href="./mysql-04-indexes.html#left-prefix">联合索引算例</a>。</p>
 
 <p><strong>追问：</strong>区分度和使用频率冲突时怎么取舍？</p>
 
@@ -130,15 +128,15 @@
 
 <h2 id="q-711">SQL 开发规范里哪些是面试高频考点？</h2>
 
-<p><strong>解答：</strong>不要 <code>SELECT *</code>（消耗更多 CPU、增加网络带宽、丧失覆盖索引优化机会）；禁止不含字段列表的 INSERT；建议使用预编译语句（可复用执行计划、避免 SQL 注入、只传参数更高效）；避免隐式类型转换，否则索引失效；避免子查询、优先改写为 join（子查询结果集无法用索引，通常落在无索引的临时表上，结果集越大影响越明显；只有当子查询在 IN 中且不含 union/group by/order by/limit 时才适合转关联查询）；避免 JOIN 过多表（每多关联一个表就多分配一个关联缓存，<code>join_buffer_size</code> 设置不合理容易导致内存溢出）；同一列做 OR 判断时用 IN 代替（IN 值不超过 <strong>500</strong> 个）；禁止 <code>order by rand()</code> 随机排序（会把所有符合条件的数据装进内存并逐行生成随机值排序）；WHERE 中禁止对列做函数转换和计算；明显不会重复时用 <code>UNION ALL</code> 替代 <code>UNION</code>（后者要把两个结果集放进临时表再去重）；把复杂大 SQL 拆成多个小 SQL（MySQL 中一个 SQL 只能用一个 CPU 计算，拆分后可并行）；不同数据库用不同账号并禁止跨库查询。</p>
+<p><strong>解答：</strong>明确需要的列和写入字段，按列类型绑定参数，控制批量大小，确保排序和分页稳定。IN 与 EXISTS 可能被优化成半连接，改为普通 JOIN 时要检查结果是否被一对多放大。使用 UNION ALL 前确认是否需要去重。结合实际执行计划决定是否改写函数条件、拆分长查询或调整关联，避免引入大量往返。参见<a href="https://dev.mysql.com/doc/refman/8.4/en/subquery-optimization.html">子查询优化</a>。</p>
 
-<p><strong>追问：</strong>既然子查询这么差，为什么优化器有时还会把 JOIN 改成半连接？</p>
+<p><strong>追问：</strong>IN 和 EXISTS 什么时候适合半连接？</p>
 
 <p><strong>追问解答：</strong>EXISTS/IN 只问是否存在，半连接找到首个匹配即可停止，避免普通 JOIN 为一条外表行生成多个重复结果再去重；优化器可选择 FirstMatch、物化等策略。可见“子查询差”是旧式逐行相关执行的特定情况，现代计划应看实际执行，而不是凭语法贴标签。</p>
 
 <h2 id="q-712">批量写和大表 DDL 有哪些操作行为规范？</h2>
 
-<p><strong>解答：</strong><strong>超过 100 万行的批量写（UPDATE/DELETE/INSERT）必须分批多次执行</strong>：主从环境下大批量写要执行很久，而从库只有在主库执行完才开始，会造成严重主从延迟；binlog 为 row 格式时还会产生大量日志。大表结构变更应使用 <code>pt-online-schema-change</code> 之类的工具，避免主从延迟与长时间锁表。权限上禁止给程序账号 super 权限（super 只能留给 DBA 处理问题的账号，且达到最大连接数限制时保留一个 super 连接用于救援），程序账号遵循<strong>权限最小原则</strong>：只能在一个 DB 下使用、不准跨库、原则上不给 drop 权限。</p>
+<p><strong>解答：</strong>能独立提交的大批量写可按稳定主键区间分批，记录进度，观察锁等待、日志量和复制延迟。业务上必须原子提交的部分不能随意拆开。大表 DDL 先在同版本、相似表结构上核实可用算法、元数据锁与磁盘余量，再决定是否需要在线迁移工具。应用账号只授予必要权限。见<a href="./mysql-09-optimization.html#ddl">变更前检查</a>。</p>
 
 <p><strong>追问：</strong>分批写时批次大小怎么定？</p>
 
